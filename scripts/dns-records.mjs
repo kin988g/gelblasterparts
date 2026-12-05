@@ -69,9 +69,13 @@ export function parseDnsConfig(config) {
     if (type === 'MX' && (!Number.isInteger(priority) || priority < 0 || priority > 65_535)) {
       throw new Error(`Record ${index + 1} needs an MX priority between 0 and 65535.`);
     }
-    if ((type === 'MX' || type === 'CNAME') && (dnsName(content).length > 253 || !domainPattern.test(dnsName(content))) ||
+    const destination = dnsName(content);
+    const validCname = destination.length <= 253 && destination.includes('.') &&
+      destination.split('.').every((label) => ownerLabel.test(label));
+    if (type === 'MX' && (destination.length > 253 || !domainPattern.test(destination)) ||
+      type === 'CNAME' && !validCname ||
       type === 'A' && isIP(content) !== 4 || type === 'AAAA' && isIP(content) !== 6 ||
-      type === 'CNAME' && (owner === domain || owner === dnsName(content)) ||
+      type === 'CNAME' && (owner === domain || owner === destination) ||
       type === 'TXT' && provider === 'godaddy' && content.length > 512) {
       throw new Error(`Record ${index + 1} has an unsupported ${type} value or name.`);
     }

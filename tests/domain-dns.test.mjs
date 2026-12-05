@@ -16,6 +16,14 @@ test('rejects out-of-zone names and conflicting desired records', () => {
   assert.throws(() => parseDnsConfig({ domain, provider: 'godaddy', records: [spf, { ...spf, content: 'v=spf1 -all' }] }), /incompatible/);
 });
 
+test('preserves the underscore in a Domain Connect CNAME target', () => {
+  const content = '_domainconnect.gd.domaincontrol.com';
+  const parsed = parseDnsConfig({
+    domain, provider: 'cloudflare', records: [{ name: '_domainconnect.example.com', type: 'CNAME', content }],
+  });
+  assert.equal(parsed.records[0].content, content);
+});
+
 test('preserves unrelated TXT records and reports existing mail conflicts', () => {
   const unrelatedTxt = { name: domain, type: 'TXT', content: 'other-service=verified' };
   const oldMx = { name: domain, type: 'MX', content: 'old.mail.example.net', priority: 10 };
