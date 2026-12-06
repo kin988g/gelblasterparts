@@ -1,0 +1,71 @@
+<!doctype html><html lang="es-ES"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Retención mecánica, conmutación eléctrica y detección del ciclo"><title>¿Qué controla la gearbox? · Zebra Bros</title><link rel="alternate" hreflang="en" href="../en/gearbox-control-systems.html"><link rel="alternate" hreflang="zh-CN" href="../zh/gearbox-control-systems.html"><link rel="alternate" hreflang="pt-PT" href="../pt/gearbox-control-systems.html"><link rel="alternate" hreflang="fr-FR" href="../fr/gearbox-control-systems.html"><link rel="alternate" hreflang="de-DE" href="../de/gearbox-control-systems.html"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=da24c3f917"></head><body><a class="skip" href="#main">Ir al contenido</a><div class="private">Traducción pendiente de revisión editorial <span>ZEBRA BROS / FIELD GUIDE</span></div><header class="masthead"><a href="../index.es.html" aria-label="Zebra Bros · Guía de airsoft"><img src="../assets/zebra-bros-logo-v4.png" alt="Zebra Bros" width="192" height="64"></a><nav aria-label="Navegación principal"><a class="guide-nav" href="../index.es.html#library">Guía de airsoft</a><a href="../index.es.html#about">Acerca de</a><details class="language-picker"><summary aria-label="Idioma · Español">Español</summary><ul><li><a href="../en/gearbox-control-systems.html" lang="en" hreflang="en">English</a></li><li><a href="../zh/gearbox-control-systems.html" lang="zh-CN" hreflang="zh-CN">中文</a></li><li><a href="../es/gearbox-control-systems.html" lang="es-ES" hreflang="es-ES" aria-current="page">Español</a></li><li><a href="../pt/gearbox-control-systems.html" lang="pt-PT" hreflang="pt-PT">Português</a></li><li><a href="../fr/gearbox-control-systems.html" lang="fr-FR" hreflang="fr-FR">Français</a></li><li><a href="../de/gearbox-control-systems.html" lang="de-DE" hreflang="de-DE">Deutsch</a></li></ul></details></nav></header><main id="main"><div class="article-heading"><a class="back-link" href="../index.es.html#library">← Todos los artículos</a><p class="eyebrow">Dentro de la gearbox / ZEBRA BROS</p><h1>¿Qué controla la gearbox?</h1><p class="article-dek">Retención mecánica, conmutación eléctrica y detección del ciclo</p><div class="article-rule"><span>Guía de airsoft</span><span>Esquemas · Sistemas · Detalles</span></div></div>
+  <div class="article-layout"><aside class="contents"><p>En este artículo</p><nav aria-label="Contenido del artículo"><a href="#section-1">Cada componente controla una función</a><a href="#section-2">Retención mecánica y conmutación</a><a href="#section-3">El corte semiautomático clásico</a><a href="#section-4">La función del retén antirretroceso</a><a href="#section-5">Qué añade la electrónica</a><a href="#section-6">Cómo interpretar un sistema de control</a><a href="#section-7">Preguntas frecuentes</a><a href="#references">Fuentes</a></nav></aside><article class="prose"><h2 id="section-1">Cada componente controla una función</h2>
+<p>El gatillo y el selector indican la acción solicitada. El sistema eléctrico conecta o interrumpe la corriente del motor. Un retén mecánico limita el giro inverso. Un controlador con detección de ciclo puede observar el movimiento y gestionar su final.</p>
+<p>Estos son trabajos separados. Una palanca cortada, un cierre antirreversal, un sear, un MOSFET y una unidad de disparador electrónico no son nombres alternativos para un componente.</p>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/controls.es.svg" aria-label="Ver esquema a tamaño completo"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/controls.es.mobile.svg"><img src="../assets/diagrams/controls.es.svg" alt="Funciones de control separadas"></picture></a><figcaption>Referencia de funcionamiento de control, ilustración original de Zebra Bros. Los grupos de expertos describen diferentes puestos de trabajo en lugar de una secuencia de seis operaciones. <a class="figure-open" href="../assets/diagrams/controls.es.svg">Ver esquema a tamaño completo ↗</a></figcaption></figure>
+<h2 id="section-2">Retención mecánica y conmutación</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Función habitual</th>
+<th>Distinción</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Nombre"><span class="cell-value">Gatillo y selector</span></td>
+<td data-label="Función habitual"><span class="cell-value">Entrada y selección de modo</span></td>
+<td data-label="Distinción"><span class="cell-value">La entrada indica la acción solicitada</span></td>
+</tr>
+<tr>
+<td data-label="Nombre"><span class="cell-value">Contactos o interruptor de entrada</span></td>
+<td data-label="Función habitual"><span class="cell-value">Conmutan o detectan según el diseño</span></td>
+<td data-label="Distinción"><span class="cell-value">Un interruptor de señal puede trabajar con poca corriente</span></td>
+</tr>
+<tr>
+<td data-label="Nombre"><span class="cell-value">Palanca de corte</span></td>
+<td data-label="Función habitual"><span class="cell-value">Forma parte del corte semiautomático clásico</span></td>
+<td data-label="Distinción"><span class="cell-value">Actúa en la interrupción del ciclo</span></td>
+</tr>
+<tr>
+<td data-label="Nombre"><span class="cell-value">Retén antirretroceso</span></td>
+<td data-label="Función habitual"><span class="cell-value">Limita el giro inverso</span></td>
+<td data-label="Distinción"><span class="cell-value">Su función es la retención mecánica</span></td>
+</tr>
+<tr>
+<td data-label="Nombre"><span class="cell-value">Fiador</span></td>
+<td data-label="Función habitual"><span class="cell-value">Retiene o libera un mecanismo cargado</span></td>
+<td data-label="Distinción"><span class="cell-value">Se aplica a diseños con esa función</span></td>
+</tr>
+<tr>
+<td data-label="Nombre"><span class="cell-value">MOSFET</span></td>
+<td data-label="Función habitual"><span class="cell-value">Conmutador electrónico de potencia</span></td>
+<td data-label="Distinción"><span class="cell-value">La detección del ciclo requiere funciones adicionales</span></td>
+</tr>
+<tr>
+<td data-label="Nombre"><span class="cell-value">ETU</span></td>
+<td data-label="Función habitual"><span class="cell-value">Unidad electrónica de gatillo y control</span></td>
+<td data-label="Distinción"><span class="cell-value">Sus funciones dependen de sensores, hardware y firmware</span></td>
+</tr>
+</tbody></table></div>
+<p>Los diagramas de modelos muestran qué partes mecánicas están realmente presentes. Los términos deben seguir sus funciones y el nombre del fabricante, en lugar de una traducción floja de “la pieza de control”. <a class="source-cite" href="#ref-marui-ak-manual" aria-label="Tokyo Marui — official AK47 manual page">[1]</a></p>
+<h2 id="section-3">El corte semiautomático clásico</h2>
+<p>En un arreglo convencional basado en contacto, el movimiento de disparador permite la potencia motora. Un mecanismo asociado con el engranaje sectorial y la palanca de corte interrumpe el compromiso relevante durante el ciclo. Trigger reset prepara el arreglo para otra petición.</p>
+<p>La interrupción es un evento eléctrico y mecánico, no una promesa de que todas las partes móviles pierden instantáneamente su impulso. La inercia de engranaje, el comportamiento del motor y el montaje cargado influyen en el estado final. Esa distinción ayuda a explicar por qué la terminación del ciclo no puede ser descrita solo por un circuito eléctrico.</p>
+
+<h2 id="section-4">La función del retén antirretroceso</h2>
+<p>El cojo antirreversal involucra un trinchillo. Retiene el tren de engranajes cuando el mecanismo cargado tiende a conducirlo hacia atrás.</p>
+<p>Esta es una función de retención mecánica. No reemplaza el gatillo, el selector, el arreglo de corte o la lógica del ciclo electrónico. Su geometría de apareamiento y su ubicación aún pertenecen al diseño exacto de la gearbox.</p>
+<h2 id="section-5">Qué añade la electrónica</h2>
+<p>Un arreglo básico de conmutación MOSFET puede separar una señal de control de baja corriente de la vía de potencia del motor. Una unidad electrónica más completa también puede interpretar sensores y gestionar un ciclo. Sensing de posición de engranaje, detección de disparadores y detección de selectores son entradas separadas donde el producto les proporciona.</p>
+<p>La documentación de GATE ofrece un ejemplo fabricante de detección de ciclos basados en en engranajes. Muestra el principio. Las funciones soportadas y la compatibilidad con motores deben leerse en la documentación para el hardware y firmware real. <a class="source-cite" href="#ref-gate-cycle" aria-label="GATE — Control Station manual, v2.12">[2]</a></p>
+<p>Por lo tanto, un ETU puede contener MOSFETs, pero “tiene un MOSFET” no significa “tiene un ETU basado en sensores completos”. Asimismo, las funciones programables no prueban compatibilidad con cada tipo de host o motor.</p>
+<figure class="photo-figure" id="photo-etu-leviathan-v2" style="--photo-ratio:2577/2106"><a class="photo-link" href="../assets/photos/etu-leviathan-v2.jpg" aria-label="Ver imagen a tamaño completo"><img width="2577" height="2106" decoding="async" src="../assets/photos/etu-leviathan-v2.jpg" alt="Una unidad electrónica JeffTron Leviathan V2"></a><figcaption><span class="photo-caption-copy">Una unidad electrónica JeffTron Leviathan V2. Una placa de control completa es más que el dispositivo de conmutación único llamado MOSFET.</span><span class="photo-caption-meta">Foto: Jefftron.cz, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Leviathan-v2_top.jpg">Fuente</a> <a class="figure-open" href="../assets/photos/etu-leviathan-v2.jpg">Ver imagen a tamaño completo ↗</a></span></figcaption></figure>
+<h2 id="section-6">Cómo interpretar un sistema de control</h2>
+<p>Identificar las etapas de entrada, detección, decisión y potencia. Entonces identifique las interfaces mecánicas que permanecen. Esto hace que un sistema de contacto simple y un sistema electrónico moderno sean comparables sin suponer que sus partes internas son intercambiables.</p>
+<h2 id="section-7">Preguntas frecuentes</h2>
+<p><strong>¿La palanca cortada es un sear?</strong> Estos términos describen diferentes funciones y no deben utilizarse de manera intercambiable.</p>
+<p><strong>¿Un semiauto control antirreversal?</strong> Su trabajo directo es la moderación inversa. La interrupción semi-auto pertenece a otra parte del acuerdo de control.</p>
+<p><strong>¿Un controlador elimina la necesidad de compatibilidad mecánica?</strong> No. La geometría del desencadenante, la interfaz del selector, la posición de detección, el espacio de cableado y el comportamiento del motor soportado siguen siendo relevantes.</p>
+<section class="reference-list"><h2 id="references">Fuentes</h2><ol><li id="ref-marui-ak-manual"><a href="https://www.tokyo-marui.co.jp/support/manuals/electric/28/">Tokyo Marui — official AK47 manual page</a></li><li id="ref-gate-cycle"><a href="https://download.gatee.eu/images/gate/instrukcje/GCS_Manual_20161124.pdf">GATE — Control Station manual, v2.12</a></li></ol></section></article></div>
+  <section class="related"><p class="eyebrow">Seguir explorando</p><h2>Otros temas para explorar</h2><div class="story-grid"><a class="story-card" data-category="systems" data-search="¿Cómo funciona un ciclo de un AEG? Del motor y los engranajes al muelle y al aire comprimido How Does an AEG Work? Cómo funciona" href="../es/how-an-aeg-works.html"><span class="section-label">Cómo funciona</span><h3>¿Cómo funciona un ciclo de un AEG?</h3><p>Del motor y los engranajes al muelle y al aire comprimido</p><span class="read-link">Leer el artículo <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="Motor, engranajes y carga mecánica Cómo se relacionan la velocidad, el par y la carga Motors, Gears &amp; Mechanical Load Dentro de la gearbox" href="../es/motors-and-gears.html"><span class="section-label">Dentro de la gearbox</span><h3>Motor, engranajes y carga mecánica</h3><p>Cómo se relacionan la velocidad, el par y la carga</p><span class="read-link">Leer el artículo <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="Boquilla, placa de arrastre y sincronización de la alimentación La bola debe estar colocada antes del pulso de aire Nozzle, Tappet &amp; Feeding Timing Dentro de la gearbox" href="../es/nozzle-tappet-feeding.html"><span class="section-label">Dentro de la gearbox</span><h3>Boquilla, placa de arrastre y sincronización de la alimentación</h3><p>La bola debe estar colocada antes del pulso de aire</p><span class="read-link">Leer el artículo <span aria-hidden="true">↗</span></span></a></div></section></main><footer><div><strong>ZEBRA BROS</strong><p>Guía ilustrada sobre los sistemas y la ingeniería del airsoft.</p></div><p>Guía de airsoft</p><p>© 2026 Zebra Bros<br><a href="../credits.es.html">Imágenes y créditos</a></p></footer><script src="../assets/site.js?v=61a37d2371" defer></script></body></html>

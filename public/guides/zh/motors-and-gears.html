@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="传动系统需要同时理解速度、扭矩和负载"><title>电机与齿轮：转速之外还有什么？ · Zebra Bros</title><link rel="alternate" hreflang="en" href="../en/motors-and-gears.html"><link rel="alternate" hreflang="es-ES" href="../es/motors-and-gears.html"><link rel="alternate" hreflang="pt-PT" href="../pt/motors-and-gears.html"><link rel="alternate" hreflang="fr-FR" href="../fr/motors-and-gears.html"><link rel="alternate" hreflang="de-DE" href="../de/motors-and-gears.html"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=da24c3f917"></head><body><a class="skip" href="#main">跳至正文</a><header class="masthead"><a href="../index.zh.html" aria-label="Zebra Bros · 知识专栏"><img src="../assets/zebra-bros-logo-v4.png" alt="Zebra Bros" width="192" height="64"></a><nav aria-label="主导航"><a class="guide-nav" href="../index.zh.html#library">知识专栏</a><a href="../index.zh.html#about">关于</a><details class="language-picker"><summary aria-label="语言 · 中文">中文</summary><ul><li><a href="../en/motors-and-gears.html" lang="en" hreflang="en">English</a></li><li><a href="../zh/motors-and-gears.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a></li><li><a href="../es/motors-and-gears.html" lang="es-ES" hreflang="es-ES">Español</a></li><li><a href="../pt/motors-and-gears.html" lang="pt-PT" hreflang="pt-PT">Português</a></li><li><a href="../fr/motors-and-gears.html" lang="fr-FR" hreflang="fr-FR">Français</a></li><li><a href="../de/motors-and-gears.html" lang="de-DE" hreflang="de-DE">Deutsch</a></li></ul></details></nav></header><main id="main"><div class="article-heading"><a class="back-link" href="../index.zh.html#library">← 全部</a><p class="eyebrow">深入波箱结构 / ZEBRA BROS</p><h1>电机与齿轮：转速之外还有什么？</h1><p class="article-dek">传动系统需要同时理解速度、扭矩和负载</p><div class="article-rule"><span>知识专栏</span><span>图解 · 原理 · 细节</span></div></div>
+  <div class="article-layout"><aside class="contents"><p>本文导览</p><nav aria-label="文章目录"><a href="#section-1">转速，需要放在负载下理解</a><a href="#section-2">跟随典型传动链</a><a href="#section-3">齿比究竟说明什么？</a><a href="#section-4">几何与支承同样重要</a><a href="#section-5">如何阅读性能描述？</a><a href="#section-6">常见问题</a><a href="#references">资料档案</a></nav></aside><article class="prose"><h2 id="section-1">转速，需要放在负载下理解</h2>
+<p>AEG 电机面对的是变化的机械负载。齿轮带动活塞后移，弹簧力逐渐增加，之后机构释放，电机的工作点随循环变化。一个空载 RPM 数字，无法描述完整工作过程。</p>
+<p>典型直流电机的转速、扭矩、电流和温度相互联系。厂商电机图通常区分空载、堵转及适用工作区间。这些概念说明电机为何不能在任意负载下保持同一速度，但不能直接提供某个未识别 Airsoft 电机的实测性能。<a class="source-cite" href="#ref-maxon" aria-label="maxon — key information on DC/EC motors">[1]</a></p>
+<h2 id="section-2">跟随典型传动链</h2>
+<p>电机小齿轮与伞齿轮啮合，旋转经中间齿轮传到扇形齿轮。扇形齿的有齿部分周期性接触活塞齿条，最后这个接口把一部分旋转循环转换为活塞直线行程。</p>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/geartrain.zh.svg" aria-label="查看清晰大图"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/geartrain.zh.mobile.svg"><img src="../assets/diagrams/geartrain.zh.svg" alt="典型 AEG 传动链"></picture></a><figcaption>功能传动顺序，Zebra Bros 原创。不指定实际齿形、齿数或中心距。 <a class="figure-open" href="../assets/diagrams/geartrain.zh.svg">查看清晰大图 ↗</a></figcaption></figure>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>元件</th>
+<th>主要任务</th>
+<th>关联接口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="元件"><span class="cell-value">电机小齿轮</span></td>
+<td data-label="主要任务"><span class="cell-value">输入旋转</span></td>
+<td data-label="关联接口"><span class="cell-value">电机安装与伞齿啮合</span></td>
+</tr>
+<tr>
+<td data-label="元件"><span class="cell-value">伞齿轮</span></td>
+<td data-label="主要任务"><span class="cell-value">转换传动方向</span></td>
+<td data-label="关联接口"><span class="cell-value">小齿轮、轴支承及后一级</span></td>
+</tr>
+<tr>
+<td data-label="元件"><span class="cell-value">中间齿轮</span></td>
+<td data-label="主要任务"><span class="cell-value">完成中间级传动</span></td>
+<td data-label="关联接口"><span class="cell-value">前后两级啮合</span></td>
+</tr>
+<tr>
+<td data-label="元件"><span class="cell-value">扇形齿轮</span></td>
+<td data-label="主要任务"><span class="cell-value">间歇驱动齿条</span></td>
+<td data-label="关联接口"><span class="cell-value">活塞啮合与供弹协调</span></td>
+</tr>
+<tr>
+<td data-label="元件"><span class="cell-value">轴套或轴承</span></td>
+<td data-label="主要任务"><span class="cell-value">支承转轴</span></td>
+<td data-label="关联接口"><span class="cell-value">壳体定位、轴与工作间隙</span></td>
+</tr>
+</tbody></table></div>
+<p>具体型号的零件图用来识别实际布局。熟悉的名称，不能单独规定轴长或安装几何。<a class="source-cite" href="#ref-marui-ak-manual" aria-label="Tokyo Marui — official AK47 manual page">[2]</a></p>
+<h2 id="section-3">齿比究竟说明什么？</h2>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/gear-ratio.zh.svg" aria-label="查看清晰大图"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/gear-ratio.zh.mobile.svg"><img src="../assets/diagrams/gear-ratio.zh.svg" alt="简单外啮合齿轮对与转速比"></picture></a><figcaption>一对外啮合齿轮的节圆抽象，Zebra Bros 原创。z 表示齿数，n 表示转速；未画齿形，真实复合传动需要使用总传动比。 <a class="figure-open" href="../assets/diagrams/gear-ratio.zh.svg">查看清晰大图 ↗</a></figcaption></figure>
+<p>将减速比定义为 <code>i = n_input/n_output</code>，理想输出转速为 <code>n_output = n_input/i</code>。在理想传动中，输出扭矩的大小为输入扭矩大小的 <code>i</code> 倍。实际输出还取决于传动效率和电机的带载工作点。<a class="source-cite" href="#ref-openstax-rotation" aria-label="OpenStax — Newton's second law for rotation">[3]</a></p>
+<p>对于典型单扇形齿循环，假设负载下输入转速为 18,000 rpm，总减速比为 18:1，则纯运动学计算为 <code>18,000/(60 × 18) ≈ 16.7</code> 次输出转动每秒。这里必须保留假设：输入是给定的负载转速，一次输出转动对应假定循环，且未计入供弹及控制中断。它不是某个产品的射速预测。</p>
+<p>常见标称齿比仍需核对厂商定义及真实齿轮几何。减速比数值更小，不能独立证明响应更好或有效射速更高，因为它同时改变电机面对的负载。</p>
+
+<h2 id="section-4">几何与支承同样重要</h2>
+<p>齿轮表现取决于齿形、同心度、轴的位置、支承及工作间隙。轴向定位与啮合会影响接触和摩擦，目录上的一个齿比不能说明这些制造细节。</p>
+<p>轴套和滚动轴承属于不同支承形式，结果与载荷、几何、润滑及对齐共同有关，名称本身不能决定统一质量排名。</p>
+<p>电机长度、轴几何、线路及控制兼容，也需要分别确认。TPA 等绕组描述，要结合整个电机设计理解，单独一个绕组数字不能排列所有电机的扭矩或效率。</p>
+<figure class="photo-figure" id="photo-ball-bearing" style="--photo-ratio:8012/5589"><a class="photo-link" href="../assets/photos/ball-bearing.jpg" aria-label="查看大图"><img width="8012" height="5589" decoding="async" src="../assets/photos/ball-bearing.jpg" alt="通用机械轴承实拍，可观察滚珠与滚道"></a><figcaption><span class="photo-caption-copy">通用机械轴承实拍，可观察滚珠与滚道。</span><span class="photo-caption-meta">摄影：Hannes Grobe，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。 <a href="https://commons.wikimedia.org/wiki/File:Kugellager1_hg.jpg">原始出处</a> <a class="figure-open" href="../assets/photos/ball-bearing.jpg">查看大图 ↗</a></span></figcaption></figure>
+<h2 id="section-5">如何阅读性能描述？</h2>
+<p>先问转速是空载还是工作状态，使用什么电源和温度，结果说明电机旋转、机械循环还是有效发射。电流、响应与发热，也需要结合负载解释。</p>
+<h2 id="section-6">常见问题</h2>
+<p><strong>目录转速更高，就能保证整机更快吗？</strong> 不能。负载工作点与所连接的机构共同决定结果。</p>
+<p><strong>齿比能代表质量吗？</strong> 不能。齿比是运动学关系，几何、材料与制造决定其如何工作。</p>
+<p><strong>仅凭噪声能诊断某一个零件吗？</strong> 不能。声音可能涉及多个接口和条件，症状描述还不是原因证据。</p>
+<section class="reference-list"><h2 id="references">资料档案</h2><ol><li id="ref-maxon"><a href="https://www.maxongroup.com/medias/sys_master/root/8815460712478/DC-EC-Key-Information-14-EN-42-50.pdf">maxon — key information on DC/EC motors</a></li><li id="ref-marui-ak-manual"><a href="https://www.tokyo-marui.co.jp/support/manuals/electric/28/">Tokyo Marui — official AK47 manual page</a></li><li id="ref-openstax-rotation"><a href="https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation">OpenStax — Newton's second law for rotation</a></li></ol></section></article></div>
+  <section class="related"><p class="eyebrow">继续阅读</p><h2>沿着兴趣，继续深入</h2><div class="story-grid"><a class="story-card" data-category="systems" data-search="AEG 如何完成一次工作循环？ 沿着电流、齿轮、弹簧与空气寻找答案 How Does an AEG Work? 探索动力原理" href="../zh/how-an-aeg-works.html"><span class="section-label">探索动力原理</span><h3>AEG 如何完成一次工作循环？</h3><p>沿着电流、齿轮、弹簧与空气寻找答案</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="systems" data-search="FPS、焦耳与 RPS，分别说明什么？ 把速度、能量和频率放回各自的位置 FPS, Joules &amp; RPS Explained 探索动力原理" href="../zh/fps-joules-rps.html"><span class="section-label">探索动力原理</span><h3>FPS、焦耳与 RPS，分别说明什么？</h3><p>把速度、能量和频率放回各自的位置</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="活塞、齿条与弹簧如何配合？ 旋转运动如何转化为储能与直线运动 The Piston, Rack &amp; Spring 深入波箱结构" href="../zh/piston-rack-spring.html"><span class="section-label">深入波箱结构</span><h3>活塞、齿条与弹簧如何配合？</h3><p>旋转运动如何转化为储能与直线运动</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a></div></section></main><footer><div><strong>ZEBRA BROS</strong><p>Zebra Bros Airsoft 图文知识专栏</p></div><p>知识专栏</p><p>© 2026 Zebra Bros<br><a href="../credits.zh.html">图片与资料署名</a></p></footer><script src="../assets/site.js?v=61a37d2371" defer></script></body></html>

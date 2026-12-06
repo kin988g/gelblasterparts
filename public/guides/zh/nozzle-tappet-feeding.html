@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="弹丸到位与气路封闭，必须在时间上配合"><title>喷嘴、拨弹片与供弹时序 · Zebra Bros</title><link rel="alternate" hreflang="en" href="../en/nozzle-tappet-feeding.html"><link rel="alternate" hreflang="es-ES" href="../es/nozzle-tappet-feeding.html"><link rel="alternate" hreflang="pt-PT" href="../pt/nozzle-tappet-feeding.html"><link rel="alternate" hreflang="fr-FR" href="../fr/nozzle-tappet-feeding.html"><link rel="alternate" hreflang="de-DE" href="../de/nozzle-tappet-feeding.html"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=da24c3f917"></head><body><a class="skip" href="#main">跳至正文</a><header class="masthead"><a href="../index.zh.html" aria-label="Zebra Bros · 知识专栏"><img src="../assets/zebra-bros-logo-v4.png" alt="Zebra Bros" width="192" height="64"></a><nav aria-label="主导航"><a class="guide-nav" href="../index.zh.html#library">知识专栏</a><a href="../index.zh.html#about">关于</a><details class="language-picker"><summary aria-label="语言 · 中文">中文</summary><ul><li><a href="../en/nozzle-tappet-feeding.html" lang="en" hreflang="en">English</a></li><li><a href="../zh/nozzle-tappet-feeding.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a></li><li><a href="../es/nozzle-tappet-feeding.html" lang="es-ES" hreflang="es-ES">Español</a></li><li><a href="../pt/nozzle-tappet-feeding.html" lang="pt-PT" hreflang="pt-PT">Português</a></li><li><a href="../fr/nozzle-tappet-feeding.html" lang="fr-FR" hreflang="fr-FR">Français</a></li><li><a href="../de/nozzle-tappet-feeding.html" lang="de-DE" hreflang="de-DE">Deutsch</a></li></ul></details></nav></header><main id="main"><div class="article-heading"><a class="back-link" href="../index.zh.html#library">← 全部</a><p class="eyebrow">深入波箱结构 / ZEBRA BROS</p><h1>喷嘴、拨弹片与供弹时序</h1><p class="article-dek">弹丸到位与气路封闭，必须在时间上配合</p><div class="article-rule"><span>知识专栏</span><span>图解 · 原理 · 细节</span></div></div>
+  <div class="article-layout"><aside class="contents"><p>本文导览</p><nav aria-label="文章目录"><a href="#section-1">空气脉冲到来前，弹丸必须先到位</a><a href="#section-2">一条怎样的动作链？</a><a href="#section-3">喷嘴长度，是接口尺寸</a><a href="#section-4">时序与密封最终需要一起评价</a><a href="#section-5">为什么只看射速不够？</a><a href="#section-6">Field Reference｜几个相近但不同的位置</a><a href="#section-7">常见问题</a><a href="#references">资料档案</a></nav></aside><article class="prose"><h2 id="section-1">空气脉冲到来前，弹丸必须先到位</h2>
+<p>供弹与压气在喷嘴处相遇。喷嘴需要移动，让 BB 有空间进入，然后返回，建立发射事件所需的空气连接。许多典型 AEG 通过拨弹片，将喷嘴运动与旋转传动联系起来。</p>
+<p>因此，供弹既是几何问题，也是时序问题。弹匣中有 BB，不等于弹室此刻准备好接收；喷嘴长度符合预期，也不代表它在不匹配组合中能够按时到达。</p>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/feed-timing.zh.svg" aria-label="查看清晰大图"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/feed-timing.zh.mobile.svg"><img src="../assets/diagrams/feed-timing.zh.svg" alt="供弹事件的相对阶段"></picture></a><figcaption>典型拨弹片驱动结构的相对阶段，Zebra Bros 原创。不指定实际角度、停留时间或改装尺寸。 <a class="figure-open" href="../assets/diagrams/feed-timing.zh.svg">查看清晰大图 ↗</a></figcaption></figure>
+<h2 id="section-2">一条怎样的动作链？</h2>
+<p>扇形齿轮相关结构驱动拨弹片，拨弹片带动喷嘴后移，露出供弹开口，弹匣提供 BB。拨弹片返回后，喷嘴前移，帮助弹丸到位并恢复空气接口。随后压气事件需要遇到这个准备完成的状态。</p>
+<p>实际动作存在重叠，并取决于设计。这里是关系图，不是通用时间表。具体零件图有助于识别各组件承担的任务。<a class="source-cite" href="#ref-marui-ak-manual" aria-label="Tokyo Marui — official AK47 manual page">[1]</a></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>主要任务</th>
+<th>需要与什么配合？</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="组件"><span class="cell-value">弹匣及供弹通道</span></td>
+<td data-label="主要任务"><span class="cell-value">提供 BB</span></td>
+<td data-label="需要与什么配合？"><span class="cell-value">弹室几何及可用供弹窗口</span></td>
+</tr>
+<tr>
+<td data-label="组件"><span class="cell-value">扇形齿相关凸轮</span></td>
+<td data-label="主要任务"><span class="cell-value">发起拨弹片运动</span></td>
+<td data-label="需要与什么配合？"><span class="cell-value">拨弹片几何与循环相位</span></td>
+</tr>
+<tr>
+<td data-label="组件"><span class="cell-value">拨弹片</span></td>
+<td data-label="主要任务"><span class="cell-value">向喷嘴传递动作</span></td>
+<td data-label="需要与什么配合？"><span class="cell-value">导向、返回机构及喷嘴连接</span></td>
+</tr>
+<tr>
+<td data-label="组件"><span class="cell-value">返回弹簧</span></td>
+<td data-label="主要任务"><span class="cell-value">恢复对应位置</span></td>
+<td data-label="需要与什么配合？"><span class="cell-value">行程、载荷与几何</span></td>
+</tr>
+<tr>
+<td data-label="组件"><span class="cell-value">喷嘴</span></td>
+<td data-label="主要任务"><span class="cell-value">连接供弹和气路</span></td>
+<td data-label="需要与什么配合？"><span class="cell-value">导向、弹室、行程与密封</span></td>
+</tr>
+<tr>
+<td data-label="组件"><span class="cell-value">胶皮与弹室</span></td>
+<td data-label="主要任务"><span class="cell-value">接收并定位弹丸</span></td>
+<td data-label="需要与什么配合？"><span class="cell-value">喷嘴与内管对齐</span></td>
+</tr>
+</tbody></table></div>
+<h2 id="section-3">喷嘴长度，是接口尺寸</h2>
+<p>长度重要，但不是唯一属性。内孔配合、端部形状、连接几何、可用行程和对齐，也可能影响接口。“M4 喷嘴”等名称，无法覆盖所有厂商和版本。</p>
+<p>厂商兼容资料提供了更一般的启示：名称接近的整机型号，也可能有不同的气路与弹室位置关系。因此适配结论需要对应真实组合。<a class="source-cite" href="#ref-polarstar-fit" aria-label="PolarStar — compatibility and nozzle guidance">[2]</a></p>
+
+<h2 id="section-4">时序与密封最终需要一起评价</h2>
+<p>供弹阶段，需要为 BB 留出空间；压气阶段，需要形成预期气路。这两个要求发生在循环的不同部分，却共享同一个运动组件。</p>
+<p>所以，看似供气的问题，可能涉及供弹；看似供弹的问题，也可能涉及机械相位或行程。但这种关系不能自动诊断某一种症状，因为不同条件可能产生相似外部表现。</p>
+<h2 id="section-5">为什么只看射速不够？</h2>
+<p>机构以某个频率转动，不代表每个假定循环都形成一次有效发射。弹匣供弹、零件运动、可用时间和弹室几何，共同决定供弹结果。理论齿比计算不能验证这些关系。</p>
+<p>观察记录应先说明发生了什么：弹丸是否被提供，机构是否完成事件，以及指定条件下的测量结果。需要把观察与假定原因分开。</p>
+<h2 id="section-6">Field Reference｜几个相近但不同的位置</h2>
+<p><strong>送弹口</strong>是来自供弹源的入口路径；<strong>弹室</strong>是弹丸定位区域；<strong>内管入口</strong>是内管的起点；<strong>喷嘴行程</strong>是定义位置之间的运动；<strong>时序</strong>则是事件间关系，不能仅用静态尺寸代表。</p>
+<figure class="photo-figure portrait-photo" id="photo-bb-loader" style="--photo-ratio:1704/2272"><a class="photo-link" href="../assets/photos/bb-loader.jpg" aria-label="查看大图"><img width="1704" height="2272" decoding="async" src="../assets/photos/bb-loader.jpg" alt="BB 装填器展示供弹链的上游，与喷嘴运动及弹室时序承担不同任务"></a><figcaption><span class="photo-caption-copy">BB 装填器展示供弹链的上游，与喷嘴运动及弹室时序承担不同任务。</span><span class="photo-caption-meta">摄影：BrokenSphere，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>。 <a href="https://commons.wikimedia.org/wiki/File:Airsoft_BB_loader.JPG">原始出处</a> <a class="figure-open" href="../assets/photos/bb-loader.jpg">查看大图 ↗</a></span></figcaption></figure>
+<h2 id="section-7">常见问题</h2>
+<p><strong>拨弹片就是喷嘴吗？</strong> 不是。典型结构中，拨弹片把运动传给喷嘴，两者承担不同任务。</p>
+<p><strong>静态放得进去就够了吗？</strong> 不够，还需要完整行程与事件关系正常工作。</p>
+<p><strong>供弹问题一定来自弹匣吗？</strong> 不是。弹匣提供、喷嘴运动、弹室对齐与循环条件，都可能有关。</p>
+<section class="reference-list"><h2 id="references">资料档案</h2><ol><li id="ref-marui-ak-manual"><a href="https://www.tokyo-marui.co.jp/support/manuals/electric/28/">Tokyo Marui — official AK47 manual page</a></li><li id="ref-polarstar-fit"><a href="https://polarstarairsoft.com/pages/helpcenter">PolarStar — compatibility and nozzle guidance</a></li></ol></section></article></div>
+  <section class="related"><p class="eyebrow">继续阅读</p><h2>沿着兴趣，继续深入</h2><div class="story-grid"><a class="story-card" data-category="gearbox" data-search="气缸与气密系统：空气怎样完成做功？ 沿着气路，理解每一个静态与动态接口 The Compression &amp; Air-Seal System 深入波箱结构" href="../zh/compression-and-air-seals.html"><span class="section-label">深入波箱结构</span><h3>气缸与气密系统：空气怎样完成做功？</h3><p>沿着气路，理解每一个静态与动态接口</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="波箱靠什么控制动作？ 区分机械约束、电气开关与循环感知 What Controls the Gearbox? 深入波箱结构" href="../zh/gearbox-control-systems.html"><span class="section-label">深入波箱结构</span><h3>波箱靠什么控制动作？</h3><p>区分机械约束、电气开关与循环感知</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="engineering" data-search="V2、V3 零件真的可以通用吗？ 兼容性要看接口与证据 Will These Gearbox Parts Fit? 材料与工程" href="../zh/v2-v3-parts-compatibility.html"><span class="section-label">材料与工程</span><h3>V2、V3 零件真的可以通用吗？</h3><p>兼容性要看接口与证据</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a></div></section></main><footer><div><strong>ZEBRA BROS</strong><p>Zebra Bros Airsoft 图文知识专栏</p></div><p>知识专栏</p><p>© 2026 Zebra Bros<br><a href="../credits.zh.html">图片与资料署名</a></p></footer><script src="../assets/site.js?v=61a37d2371" defer></script></body></html>

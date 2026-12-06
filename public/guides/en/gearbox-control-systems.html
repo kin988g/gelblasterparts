@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Separate mechanical restraint, electrical switching and cycle sensing"><title>What Controls the Gearbox? · Zebra Bros</title><link rel="alternate" hreflang="zh-CN" href="../zh/gearbox-control-systems.html"><link rel="alternate" hreflang="es-ES" href="../es/gearbox-control-systems.html"><link rel="alternate" hreflang="pt-PT" href="../pt/gearbox-control-systems.html"><link rel="alternate" hreflang="fr-FR" href="../fr/gearbox-control-systems.html"><link rel="alternate" hreflang="de-DE" href="../de/gearbox-control-systems.html"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=da24c3f917"></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead"><a href="../index.html" aria-label="Zebra Bros · Field Guide"><img src="../assets/zebra-bros-logo-v4.png" alt="Zebra Bros" width="192" height="64"></a><nav aria-label="Main navigation"><a class="guide-nav" href="../index.html#library">Field Guide</a><a href="../index.html#about">About</a><details class="language-picker"><summary aria-label="Language · English">English</summary><ul><li><a href="../en/gearbox-control-systems.html" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="../zh/gearbox-control-systems.html" lang="zh-CN" hreflang="zh-CN">中文</a></li><li><a href="../es/gearbox-control-systems.html" lang="es-ES" hreflang="es-ES">Español</a></li><li><a href="../pt/gearbox-control-systems.html" lang="pt-PT" hreflang="pt-PT">Português</a></li><li><a href="../fr/gearbox-control-systems.html" lang="fr-FR" hreflang="fr-FR">Français</a></li><li><a href="../de/gearbox-control-systems.html" lang="de-DE" hreflang="de-DE">Deutsch</a></li></ul></details></nav></header><main id="main"><div class="article-heading"><a class="back-link" href="../index.html#library">← All stories</a><p class="eyebrow">Inside the Gearbox / ZEBRA BROS</p><h1>What Controls the Gearbox?</h1><p class="article-dek">Separate mechanical restraint, electrical switching and cycle sensing</p><div class="article-rule"><span>Field Guide</span><span>Illustrations · Systems · Details</span></div></div>
+  <div class="article-layout"><aside class="contents"><p>In this story</p><nav aria-label="Article contents"><a href="#section-1">Several components control different things</a><a href="#section-2">Mechanical restraint and switching</a><a href="#section-3">How classic semi-auto resolves a request</a><a href="#section-4">What the anti-reversal latch does</a><a href="#section-5">What electronics can add</a><a href="#section-6">Read a control description in layers</a><a href="#section-7">Common questions</a><a href="#references">Source notes</a></nav></aside><article class="prose"><h2 id="section-1">Several components control different things</h2>
+<p>An AEG contains more than one kind of control. The trigger and selector express a user request. Electrical switching enables or interrupts motor power. Mechanical restraint can prevent unwanted reverse rotation. A cycle-aware controller may observe motion and determine how the event should resolve.</p>
+<p>These are separate jobs. A cut-off lever, an anti-reversal latch, a sear, a MOSFET and an electronic trigger unit are not alternative names for one component.</p>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/controls.en.svg" aria-label="View full-size diagram"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/controls.en.mobile.svg"><img src="../assets/diagrams/controls.en.svg" alt="Separate control functions"></picture></a><figcaption>Control-function reference, Zebra Bros original illustration. Panels describe different jobs rather than a sequence of six operations. <a class="figure-open" href="../assets/diagrams/controls.en.svg">View full-size diagram ↗</a></figcaption></figure>
+<h2 id="section-2">Mechanical restraint and switching</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Typical role</th>
+<th>Distinction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Name"><span class="cell-value">Trigger / selector</span></td>
+<td data-label="Typical role"><span class="cell-value">Input and operating-mode selection</span></td>
+<td data-label="Distinction"><span class="cell-value">A request is not the motor-power stage</span></td>
+</tr>
+<tr>
+<td data-label="Name"><span class="cell-value">Contacts or input switch</span></td>
+<td data-label="Typical role"><span class="cell-value">Switching or sensing, depending on design</span></td>
+<td data-label="Distinction"><span class="cell-value">A small input switch may not carry motor current</span></td>
+</tr>
+<tr>
+<td data-label="Name"><span class="cell-value">Cut-off lever</span></td>
+<td data-label="Typical role"><span class="cell-value">Part of a classic semi-auto interruption arrangement</span></td>
+<td data-label="Distinction"><span class="cell-value">It is not the anti-reversal latch</span></td>
+</tr>
+<tr>
+<td data-label="Name"><span class="cell-value">Anti-reversal latch</span></td>
+<td data-label="Typical role"><span class="cell-value">Restrains reverse rotation in the relevant gear path</span></td>
+<td data-label="Distinction"><span class="cell-value">It does not by itself count or command shots</span></td>
+</tr>
+<tr>
+<td data-label="Name"><span class="cell-value">Sear</span></td>
+<td data-label="Typical role"><span class="cell-value">Retains or releases a loaded mechanism in applicable architectures</span></td>
+<td data-label="Distinction"><span class="cell-value">Do not use the term for every AEG control lever</span></td>
+</tr>
+<tr>
+<td data-label="Name"><span class="cell-value">MOSFET</span></td>
+<td data-label="Typical role"><span class="cell-value">Electronic power-switching device</span></td>
+<td data-label="Distinction"><span class="cell-value">Its presence alone does not establish cycle sensing</span></td>
+</tr>
+<tr>
+<td data-label="Name"><span class="cell-value">ETU</span></td>
+<td data-label="Typical role"><span class="cell-value">Electronic trigger/control unit</span></td>
+<td data-label="Distinction"><span class="cell-value">Functions depend on its sensors, hardware and firmware</span></td>
+</tr>
+</tbody></table></div>
+<p>Model diagrams show which mechanical parts are actually present. The terms should follow their functions and the manufacturer&#39;s naming, rather than a loose translation of “control piece.” <a class="source-cite" href="#ref-marui-ak-manual" aria-label="Tokyo Marui — official AK47 manual page">[1]</a></p>
+<h2 id="section-3">How classic semi-auto resolves a request</h2>
+<p>In a conventional contact-based arrangement, trigger movement enables motor power. A mechanism associated with the sector gear and cut-off lever interrupts the relevant engagement during the cycle. Trigger reset prepares the arrangement for another request.</p>
+<p>The interruption is an electrical and mechanical event, not a promise that all moving parts instantly lose their momentum. Gear inertia, motor behaviour and the loaded assembly influence the final state. That distinction helps explain why cycle completion cannot be described by an electrical circuit alone.</p>
+
+<h2 id="section-4">What the anti-reversal latch does</h2>
+<p>The anti-reversal latch engages a ratchet. It restrains the gear train when the loaded mechanism tends to drive it backwards.</p>
+<p>This is a mechanical retaining function. It does not replace the trigger, selector, cut-off arrangement or electronic cycle logic. Its mating geometry and location still belong to the exact gearbox design.</p>
+<h2 id="section-5">What electronics can add</h2>
+<p>A basic MOSFET switching arrangement can separate a low-current control signal from the motor-power path. A more complete electronic unit can also interpret sensors and manage a cycle. Gear-position sensing, trigger sensing and selector sensing are separate inputs where the product provides them.</p>
+<p>GATE&#39;s documentation offers a manufacturer example of gear-based cycle detection. It demonstrates the principle; supported functions and motor compatibility must be read in the documentation for the actual hardware and firmware. <a class="source-cite" href="#ref-gate-cycle" aria-label="GATE — Control Station manual, v2.12">[2]</a></p>
+<p>An ETU can therefore contain MOSFETs, but “has a MOSFET” does not mean “has a complete sensor-based ETU.” Likewise, programmable features do not prove compatibility with every host or motor type.</p>
+<figure class="photo-figure" id="photo-etu-leviathan-v2" style="--photo-ratio:2577/2106"><a class="photo-link" href="../assets/photos/etu-leviathan-v2.jpg" aria-label="View full-size image"><img width="2577" height="2106" decoding="async" src="../assets/photos/etu-leviathan-v2.jpg" alt="A JeffTron Leviathan V2 electronic unit"></a><figcaption><span class="photo-caption-copy">A JeffTron Leviathan V2 electronic unit. A complete control board is more than the single switching device called a MOSFET.</span><span class="photo-caption-meta">Photo: Jefftron.cz, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Leviathan-v2_top.jpg">Source</a> <a class="figure-open" href="../assets/photos/etu-leviathan-v2.jpg">View full-size image ↗</a></span></figcaption></figure>
+<h2 id="section-6">Read a control description in layers</h2>
+<p>Identify the input, sensing, decision and power stages. Then identify the mechanical interfaces that remain. This makes a simple contact system and a modern electronic system comparable without assuming that their internal parts are interchangeable.</p>
+<h2 id="section-7">Common questions</h2>
+<p><strong>Is the cut-off lever a sear?</strong> These terms describe different functions and should not be used interchangeably.</p>
+<p><strong>Does an anti-reversal latch control semi-auto?</strong> Its direct job is reverse restraint. Semi-auto interruption belongs to another part of the control arrangement.</p>
+<p><strong>Does a controller remove the need for mechanical compatibility?</strong> No. Trigger geometry, selector interface, sensing position, wiring space and supported motor behaviour remain relevant.</p>
+<section class="reference-list"><h2 id="references">Source notes</h2><ol><li id="ref-marui-ak-manual"><a href="https://www.tokyo-marui.co.jp/support/manuals/electric/28/">Tokyo Marui — official AK47 manual page</a></li><li id="ref-gate-cycle"><a href="https://download.gatee.eu/images/gate/instrukcje/GCS_Manual_20161124.pdf">GATE — Control Station manual, v2.12</a></li></ol></section></article></div>
+  <section class="related"><p class="eyebrow">Keep exploring</p><h2>A different way in</h2><div class="story-grid"><a class="story-card" data-category="systems" data-search="How Does an AEG Work? Follow electricity, gears, spring energy and compressed air How Does an AEG Work? How It Works" href="../en/how-an-aeg-works.html"><span class="section-label">How It Works</span><h3>How Does an AEG Work?</h3><p>Follow electricity, gears, spring energy and compressed air</p><span class="read-link">Explore the story <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="Motors, Gears &amp; Mechanical Load A drivetrain is a balance of speed, torque and load Motors, Gears &amp; Mechanical Load Inside the Gearbox" href="../en/motors-and-gears.html"><span class="section-label">Inside the Gearbox</span><h3>Motors, Gears &amp; Mechanical Load</h3><p>A drivetrain is a balance of speed, torque and load</p><span class="read-link">Explore the story <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="Nozzle, Tappet &amp; Feeding Timing A BB must arrive before the air pulse Nozzle, Tappet &amp; Feeding Timing Inside the Gearbox" href="../en/nozzle-tappet-feeding.html"><span class="section-label">Inside the Gearbox</span><h3>Nozzle, Tappet &amp; Feeding Timing</h3><p>A BB must arrive before the air pulse</p><span class="read-link">Explore the story <span aria-hidden="true">↗</span></span></a></div></section></main><footer><div><strong>ZEBRA BROS</strong><p>An illustrated guide to Airsoft systems and engineering.</p></div><p>Field Guide</p><p>© 2026 Zebra Bros<br><a href="../credits.html">Images &amp; credits</a></p></footer><script src="../assets/site.js?v=61a37d2371" defer></script></body></html>

@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="沿着电流、齿轮、弹簧与空气寻找答案"><title>AEG 如何完成一次工作循环？ · Zebra Bros</title><link rel="alternate" hreflang="en" href="../en/how-an-aeg-works.html"><link rel="alternate" hreflang="es-ES" href="../es/how-an-aeg-works.html"><link rel="alternate" hreflang="pt-PT" href="../pt/how-an-aeg-works.html"><link rel="alternate" hreflang="fr-FR" href="../fr/how-an-aeg-works.html"><link rel="alternate" hreflang="de-DE" href="../de/how-an-aeg-works.html"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=da24c3f917"></head><body><a class="skip" href="#main">跳至正文</a><header class="masthead"><a href="../index.zh.html" aria-label="Zebra Bros · 知识专栏"><img src="../assets/zebra-bros-logo-v4.png" alt="Zebra Bros" width="192" height="64"></a><nav aria-label="主导航"><a class="guide-nav" href="../index.zh.html#library">知识专栏</a><a href="../index.zh.html#about">关于</a><details class="language-picker"><summary aria-label="语言 · 中文">中文</summary><ul><li><a href="../en/how-an-aeg-works.html" lang="en" hreflang="en">English</a></li><li><a href="../zh/how-an-aeg-works.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a></li><li><a href="../es/how-an-aeg-works.html" lang="es-ES" hreflang="es-ES">Español</a></li><li><a href="../pt/how-an-aeg-works.html" lang="pt-PT" hreflang="pt-PT">Português</a></li><li><a href="../fr/how-an-aeg-works.html" lang="fr-FR" hreflang="fr-FR">Français</a></li><li><a href="../de/how-an-aeg-works.html" lang="de-DE" hreflang="de-DE">Deutsch</a></li></ul></details></nav></header><main id="main"><div class="article-heading"><a class="back-link" href="../index.zh.html#library">← 全部</a><p class="eyebrow">探索动力原理 / ZEBRA BROS</p><h1>AEG 如何完成一次工作循环？</h1><p class="article-dek">沿着电流、齿轮、弹簧与空气寻找答案</p><div class="article-rule"><span>知识专栏</span><span>图解 · 原理 · 细节</span></div></div>
+  <div class="article-layout"><aside class="contents"><p>本文导览</p><nav aria-label="文章目录"><a href="#section-1">一台小机器，同时完成几项任务</a><a href="#section-2">主要零件分别做什么？</a><a href="#section-3">从扳机输入到弹簧释放</a><a href="#section-4">供弹时序为什么重要？</a><a href="#section-5">半自动为什么会停止？</a><a href="#section-6">一致性来自各路径协同</a><a href="#section-7">常见问题</a><a href="#references">资料档案</a></nav></aside><article class="prose"><h2 id="section-1">一台小机器，同时完成几项任务</h2>
+<p>典型 AEG 利用电能重复弹簧活塞循环：电池驱动电机，齿轮带动活塞克服弹簧力，释放后的活塞压缩空气，空气推动 BB。与此同时，另一条机械路径协调喷嘴与供弹。</p>
+<p>“循环”是理解它的关键。储能、供入弹丸、恢复空气连接和释放能量，需要在时间上配合。只解释电机与弹簧，还不足以说明整个机构。</p>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/aeg-energy.zh.svg" aria-label="查看清晰大图"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/aeg-energy.zh.mobile.svg"><img src="../assets/diagrams/aeg-energy.zh.svg" alt="AEG 的主要能量路径"></picture></a><figcaption>典型 AEG 的能量传递，Zebra Bros 原创功能图。真实机构还包括控制与供弹功能。 <a class="figure-open" href="../assets/diagrams/aeg-energy.zh.svg">查看清晰大图 ↗</a></figcaption></figure>
+
+<h2 id="section-2">主要零件分别做什么？</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>零件</th>
+<th>主要任务</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="零件"><span class="cell-value">电池与开关</span></td>
+<td data-label="主要任务"><span class="cell-value">提供并控制电源</span></td>
+</tr>
+<tr>
+<td data-label="零件"><span class="cell-value">电机与小齿轮</span></td>
+<td data-label="主要任务"><span class="cell-value">产生旋转运动</span></td>
+</tr>
+<tr>
+<td data-label="零件"><span class="cell-value">伞齿轮、中间齿轮、扇形齿轮</span></td>
+<td data-label="主要任务"><span class="cell-value">齿轮组传递旋转，由扇形齿轮与活塞齿条啮合</span></td>
+</tr>
+<tr>
+<td data-label="零件"><span class="cell-value">活塞、齿条与弹簧</span></td>
+<td data-label="主要任务"><span class="cell-value">将旋转转化为弹性储能，再产生直线运动</span></td>
+</tr>
+<tr>
+<td data-label="零件"><span class="cell-value">气缸及压气组件</span></td>
+<td data-label="主要任务"><span class="cell-value">构成工作压缩空间</span></td>
+</tr>
+<tr>
+<td data-label="零件"><span class="cell-value">拨弹片与喷嘴</span></td>
+<td data-label="主要任务"><span class="cell-value">协调供弹与空气连接</span></td>
+</tr>
+<tr>
+<td data-label="零件"><span class="cell-value">控制机构</span></td>
+<td data-label="主要任务"><span class="cell-value">根据输入决定循环如何执行</span></td>
+</tr>
+</tbody></table></div>
+<p>厂商说明书提供对应型号的结构图，可用于识别这些功能。某一型号的图纸可以辅助理解原理，但尺寸及零件表仍属于那个型号。<a class="source-cite" href="#ref-marui-famas-manual" aria-label="Tokyo Marui — official FA-MAS 5.56-F1 manual page">[1]</a></p>
+<div class="photo-grid"><figure class="photo-figure" id="photo-nimh-battery" style="--photo-ratio:2048/1536"><a class="photo-link" href="../assets/photos/nimh-battery.jpg" aria-label="查看大图"><img width="2048" height="1536" decoding="async" src="../assets/photos/nimh-battery.jpg" alt="带导线与接口的镍氢电池组，用于观察电能输入组件，不代表所有 AEG 的电池选型"></a><figcaption><span class="photo-caption-copy">带导线与接口的镍氢电池组，用于观察电能输入组件，不代表所有 AEG 的电池选型。</span><span class="photo-caption-meta">摄影：BrokenSphere，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>。 <a href="https://commons.wikimedia.org/wiki/File:Tenergy_9.6V_1400_mAh_battery_pack.JPG">原始出处</a> <a class="figure-open" href="../assets/photos/nimh-battery.jpg">查看大图 ↗</a></span></figcaption></figure>
+
+</div><h2 id="section-3">从扳机输入到弹簧释放</h2>
+<p>传统触点式系统中，扳机动作操作电气触点。电子系统则可能由传感器或开关把请求送入控制器，再控制电机电源。</p>
+<p>电机小齿轮带动伞齿轮，之后经过中间齿轮与扇形齿轮。扇形齿的有齿部分与活塞齿条啮合，活塞向后移动，弹簧压缩量逐渐增加。当啮合齿离开齿条，弹簧便能够推动活塞向前。</p>
+<p>活塞后移时，主弹簧储存的弹性势能增加。预压和储能公式见《手动弹簧系统》。这里关注的是 AEG 怎样协调储能、供弹与压气。</p>
+
+<h2 id="section-4">供弹时序为什么重要？</h2>
+<p>许多传统结构通过扇形齿轮上的相关结构带动拨弹片，使喷嘴后移，打开供弹窗口，由弹匣提供 BB。拨弹片返回后，喷嘴前移，使弹丸进入对应位置，并在压气脉冲到来前恢复空气连接。</p>
+<p>这些动作与弹簧蓄能存在时间重叠，并不是六个各自停顿的独立步骤。简化顺序帮助理解依赖关系；实际相位由具体零件几何共同决定。</p>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/aeg-cycle.zh.svg" aria-label="查看清晰大图"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/aeg-cycle.zh.mobile.svg"><img src="../assets/diagrams/aeg-cycle.zh.svg" alt="典型 AEG 的协同动作循环"></picture></a><figcaption>相对功能阶段示意，Zebra Bros 原创。面板简化了重叠事件，不表示实测角度或时间参数。 <a class="figure-open" href="../assets/diagrams/aeg-cycle.zh.svg">查看清晰大图 ↗</a></figcaption></figure>
+
+<h2 id="section-5">半自动为什么会停止？</h2>
+<p>传统半自动控制，通过与扇形齿轮及扳机机构相关的断电结构中断电机电源，再经对应扳机复位进入下一次请求。电子扳机单元可以借助齿轮或循环检测，以不同方式管理这一事件；GATE 文档提供了一个厂商实例。<a class="source-cite" href="#ref-gate-cycle" aria-label="GATE — Control Station manual, v2.12">[2]</a></p>
+<p>断开电源，与机构立即完全停止，是两件不同的事。转动零件具有惯性，电机表现随负载变化，最终停留状态取决于具体设计。因此，一张扳机静态图不能说明全部循环控制细节。</p>
+<p>全自动模式允许在对应请求持续有效时重复循环；电子控制器可能还有其他模式，具体功能属于对应控制器及固件。</p>
+<h2 id="section-6">一致性来自各路径协同</h2>
+<p>供气、密封、供弹几何、BB 状态、内管对齐及循环控制都会相互影响。一种“不一致”的表现可能有多个原因，仅凭一个零件名称不能完成故障判断。</p>
+<p>理解时可以把能量传递与动作时序分开：传动路径为弹簧储能；供弹路径准备弹丸与空气接口；控制路径决定是否继续。壳体与支承结构，让这些路径保持正确的位置关系。</p>
+<h2 id="section-7">常见问题</h2>
+<p><strong>电机直接推动 BB 吗？</strong> 电机驱动蓄能机构，最后由压缩空气完成推进。</p>
+<p><strong>弹簧名称能独立确定动能吗？</strong> 不能。完整气路、弹丸与工作条件都会影响实测结果。</p>
+<p><strong>所有 AEG 或 V2 波箱都完全一样吗？</strong> 不是。本文解释典型结构，其他架构、模拟后坐与专用控制设计，需要对应的结构资料。</p>
+<section class="reference-list"><h2 id="references">资料档案</h2><ol><li id="ref-marui-famas-manual"><a href="https://www.tokyo-marui.co.jp/support/manuals/electric/17/">Tokyo Marui — official FA-MAS 5.56-F1 manual page</a></li><li id="ref-gate-cycle"><a href="https://download.gatee.eu/images/gate/instrukcje/GCS_Manual_20161124.pdf">GATE — Control Station manual, v2.12</a></li><li id="ref-openstax-spring"><a href="https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system">OpenStax — potential energy of a system</a></li></ol></section></article></div>
+  <section class="related"><p class="eyebrow">继续阅读</p><h2>沿着兴趣，继续深入</h2><div class="story-grid"><a class="story-card" data-category="systems" data-search="手动弹簧系统：最直观的能量循环 从手动输入到弹性储能，再到空气做功 The Spring-Powered System 探索动力原理" href="../zh/spring-powered-airsoft.html"><span class="section-label">探索动力原理</span><h3>手动弹簧系统：最直观的能量循环</h3><p>从手动输入到弹性储能，再到空气做功</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="AEG 波箱内部究竟有什么？ 五个协同系统，以及 V2 与 V3 的结构差异 Inside an AEG Gearbox 深入波箱结构" href="../zh/inside-aeg-gearboxes.html"><span class="section-label">深入波箱结构</span><h3>AEG 波箱内部究竟有什么？</h3><p>五个协同系统，以及 V2 与 V3 的结构差异</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="喷嘴、拨弹片与供弹时序 弹丸到位与气路封闭，必须在时间上配合 Nozzle, Tappet &amp; Feeding Timing 深入波箱结构" href="../zh/nozzle-tappet-feeding.html"><span class="section-label">深入波箱结构</span><h3>喷嘴、拨弹片与供弹时序</h3><p>弹丸到位与气路封闭，必须在时间上配合</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a></div></section></main><footer><div><strong>ZEBRA BROS</strong><p>Zebra Bros Airsoft 图文知识专栏</p></div><p>知识专栏</p><p>© 2026 Zebra Bros<br><a href="../credits.zh.html">图片与资料署名</a></p></footer><script src="../assets/site.js?v=61a37d2371" defer></script></body></html>

@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="兼容性要看接口与证据"><title>V2、V3 零件真的可以通用吗？ · Zebra Bros</title><link rel="alternate" hreflang="en" href="../en/v2-v3-parts-compatibility.html"><link rel="alternate" hreflang="es-ES" href="../es/v2-v3-parts-compatibility.html"><link rel="alternate" hreflang="pt-PT" href="../pt/v2-v3-parts-compatibility.html"><link rel="alternate" hreflang="fr-FR" href="../fr/v2-v3-parts-compatibility.html"><link rel="alternate" hreflang="de-DE" href="../de/v2-v3-parts-compatibility.html"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=da24c3f917"></head><body><a class="skip" href="#main">跳至正文</a><header class="masthead"><a href="../index.zh.html" aria-label="Zebra Bros · 知识专栏"><img src="../assets/zebra-bros-logo-v4.png" alt="Zebra Bros" width="192" height="64"></a><nav aria-label="主导航"><a class="guide-nav" href="../index.zh.html#library">知识专栏</a><a href="../index.zh.html#about">关于</a><details class="language-picker"><summary aria-label="语言 · 中文">中文</summary><ul><li><a href="../en/v2-v3-parts-compatibility.html" lang="en" hreflang="en">English</a></li><li><a href="../zh/v2-v3-parts-compatibility.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a></li><li><a href="../es/v2-v3-parts-compatibility.html" lang="es-ES" hreflang="es-ES">Español</a></li><li><a href="../pt/v2-v3-parts-compatibility.html" lang="pt-PT" hreflang="pt-PT">Português</a></li><li><a href="../fr/v2-v3-parts-compatibility.html" lang="fr-FR" hreflang="fr-FR">Français</a></li><li><a href="../de/v2-v3-parts-compatibility.html" lang="de-DE" hreflang="de-DE">Deutsch</a></li></ul></details></nav></header><main id="main"><div class="article-heading"><a class="back-link" href="../index.zh.html#library">← 全部</a><p class="eyebrow">材料与工程 / ZEBRA BROS</p><h1>V2、V3 零件真的可以通用吗？</h1><p class="article-dek">兼容性要看接口与证据</p><div class="article-rule"><span>知识专栏</span><span>图解 · 原理 · 细节</span></div></div>
+  <div class="article-layout"><aside class="contents"><p>本文导览</p><nav aria-label="文章目录"><a href="#section-1">版本标签，是调查的起点</a><a href="#section-2">哪些接口需要重点识别？</a><a href="#section-3">标称尺寸，为什么还不够？</a><a href="#section-4">公差与测量不确定度不同</a><a href="#section-5">不同证据，支持不同结论</a><a href="#section-6">为什么静态装入与动态工作会不同？</a><a href="#section-7">常见问题</a><a href="#references">资料档案</a></nav></aside><article class="prose"><h2 id="section-1">版本标签，是调查的起点</h2>
+<p>V2、V3 是有用的架构名称，可以缩小问题范围，但不能构成所有同名配件的完整国际尺寸标准。</p>
+<p>兼容性属于一个定义清楚的组合：某个零件装入某个组件，包含具体型号与版本。它既有几何层面，也有动态层面：零件需要占据正确空间，还要完成预期运动与相互作用。</p>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/fit-chain.zh.svg" aria-label="查看清晰大图"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/fit-chain.zh.mobile.svg"><img src="../assets/diagrams/fit-chain.zh.svg" alt="兼容性证据链"></picture></a><figcaption>先识别产品、接口与证据，再形成结论，Zebra Bros 原创过程图。不验证任何具体零件组合。 <a class="figure-open" href="../assets/diagrams/fit-chain.zh.svg">查看清晰大图 ↗</a></figcaption></figure>
+<h2 id="section-2">哪些接口需要重点识别？</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>零件</th>
+<th>需要回答的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="零件"><span class="cell-value">齿轮组</span></td>
+<td data-label="需要回答的问题"><span class="cell-value">轴位置、齿面关系、支承、轴向空间与驱动啮合</span></td>
+</tr>
+<tr>
+<td data-label="零件"><span class="cell-value">活塞与齿条</span></td>
+<td data-label="需要回答的问题"><span class="cell-value">导向、齿位置、有效行程与释放关系</span></td>
+</tr>
+<tr>
+<td data-label="零件"><span class="cell-value">活塞头与气缸</span></td>
+<td data-label="需要回答的问题"><span class="cell-value">内孔、密封、连接及工作几何</span></td>
+</tr>
+<tr>
+<td data-label="零件"><span class="cell-value">气缸头</span></td>
+<td data-label="需要回答的问题"><span class="cell-value">壳体支承、定位、出口与喷嘴关系</span></td>
+</tr>
+<tr>
+<td data-label="零件"><span class="cell-value">喷嘴</span></td>
+<td data-label="需要回答的问题"><span class="cell-value">长度、导向配合、行程、端部与弹室接口</span></td>
+</tr>
+<tr>
+<td data-label="零件"><span class="cell-value">拨弹片</span></td>
+<td data-label="需要回答的问题"><span class="cell-value">形状、导轨、凸轮接触与喷嘴连接</span></td>
+</tr>
+<tr>
+<td data-label="零件"><span class="cell-value">扳机、断电及快慢机</span></td>
+<td data-label="需要回答的问题"><span class="cell-value">架构、转轴与啮合关系</span></td>
+</tr>
+<tr>
+<td data-label="零件"><span class="cell-value">电子控制单元</span></td>
+<td data-label="需要回答的问题"><span class="cell-value">安装几何、传感、走线及电气支持</span></td>
+</tr>
+<tr>
+<td data-label="零件"><span class="cell-value">壳体与电机支承</span></td>
+<td data-label="需要回答的问题"><span class="cell-value">安装点、轴线及周边整机结构</span></td>
+</tr>
+</tbody></table></div>
+<p>不能建立“V2/V3 内部零件全部通用”的可靠规则。厂商兼容说明可以指出具体依赖，整机零件资料则说明对应产品本身的结构。<a class="source-cite" href="#ref-polarstar-fit" aria-label="PolarStar — compatibility and nozzle guidance">[1]</a> <a class="source-cite" href="#ref-marui-ak-manual" aria-label="Tokyo Marui — official AK47 manual page">[2]</a></p>
+
+<h2 id="section-3">标称尺寸，为什么还不够？</h2>
+<p>假设一个纯教学孔尺寸为 <code>10.00 ± 0.02 mm</code>，轴尺寸为 <code>9.95 ± 0.01 mm</code>。标称直径间隙为 0.05 mm；按极限值计算，最小间隙为 0.02 mm，最大间隙为 0.08 mm。这些是原创算术示例，不是 Airsoft 零件尺寸或推荐配合。</p>
+<p>示例说明标称值背后存在范围。真实组件还涉及形状、方向、表面、温度及特征间关系。如果选错测量基准，一个看起来很精确的长度，也可能回答了错误的接口问题。</p>
+
+<h2 id="section-4">公差与测量不确定度不同</h2>
+<p>公差规定某项特征允许变化的范围；测量不确定度描述对测量结果的疑问程度。仪器显示分辨率，不能自动当作完整测量过程的不确定度。</p>
+<p>溯源把结果连接到有记录、考虑不确定度的校准链。仪器有校准标签，不等于产品必然正确；方法、环境、特征定义与使用方式，仍是结果的一部分。<a class="source-cite" href="#ref-nist-traceability" aria-label="NIST — metrological traceability">[3]</a></p>
+<figure class="photo-figure" id="photo-digital-caliper" style="--photo-ratio:1001/496"><a class="photo-link" href="../assets/photos/digital-caliper.jpg" aria-label="查看大图"><img width="1001" height="496" decoding="async" src="../assets/photos/digital-caliper.jpg" alt="数字卡尺是一种测量工具，特征定义、方法和不确定度仍决定读数能支持什么结论"></a><figcaption><span class="photo-caption-copy">数字卡尺是一种测量工具，特征定义、方法和不确定度仍决定读数能支持什么结论。</span><span class="photo-caption-meta">摄影：Davidhv22，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>。 <a href="https://commons.wikimedia.org/wiki/File:Calibre_digital.jpg">原始出处</a> <a class="figure-open" href="../assets/photos/digital-caliper.jpg">查看大图 ↗</a></span></figcaption></figure>
+<h2 id="section-5">不同证据，支持不同结论</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>证据</th>
+<th>可以支持什么？</th>
+<th>范围边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="证据"><span class="cell-value">确切厂商图纸</span></td>
+<td data-label="可以支持什么？"><span class="cell-value">定义的几何与版本</span></td>
+<td data-label="范围边界"><span class="cell-value">需与实际产品一致</span></td>
+</tr>
+<tr>
+<td data-label="证据"><span class="cell-value">厂商适配声明</span></td>
+<td data-label="可以支持什么？"><span class="cell-value">指明的支持组合</span></td>
+<td data-label="范围边界"><span class="cell-value">不一定覆盖其他品牌或版本</span></td>
+</tr>
+<tr>
+<td data-label="证据"><span class="cell-value">尺寸测量</span></td>
+<td data-label="可以支持什么？"><span class="cell-value">指定条件下观察的几何</span></td>
+<td data-label="范围边界"><span class="cell-value">不能独立证明动态功能</span></td>
+</tr>
+<tr>
+<td data-label="证据"><span class="cell-value">功能验证</span></td>
+<td data-label="可以支持什么？"><span class="cell-value">被测组合的工作表现</span></td>
+<td data-label="范围边界"><span class="cell-value">不覆盖所有未测试型号</span></td>
+</tr>
+<tr>
+<td data-label="证据"><span class="cell-value">使用者记录</span></td>
+<td data-label="可以支持什么？"><span class="cell-value">有价值的线索与观察</span></td>
+<td data-label="范围边界"><span class="cell-value">组合和方法可能不完整</span></td>
+</tr>
+</tbody></table></div>
+<p>好的结论同时说明已知内容和适用范围。“这个组合在这些条件下已经验证”，比笼统写“全部通用”更有用。</p>
+<h3>厂商案例：GATE TITAN V2 NGRS 的支持范围</h3>
+<p>GATE 将东京丸井 SCAR-L Next Generation 列为 TITAN V2 NGRS EXPERT 支持型号，同时将同属 Next Generation 系列的 36C Custom 列为不支持。两个系列标签都很熟悉，真正决定这条声明范围的是表中的整机型号。<a class="source-cite" href="#ref-gate-ngrs-fit" aria-label="GATE — TITAN V2 NGRS EXPERT compatibility list">[4]</a></p>
+<p>采购或售后记录应保留<strong>配件全名、整机全名、厂商结论及出处</strong>。这个案例的证据类型是厂商兼容声明，范围限于 GATE 列出的产品组合。</p>
+<h2 id="section-6">为什么静态装入与动态工作会不同？</h2>
+<p>零件可以放入壳体，却在运动时接触其他零件；可以到达某个端点，却不能在规定相位恢复接口。材料或表面变化，也可能在标称尺寸不变时改变摩擦、变形与磨损。</p>
+<p>因此，兼容性是几何、运动、受载与控制之间的共同匹配，单独检查一种属性不能代替全部判断。</p>
+<h2 id="section-7">常见问题</h2>
+<p><strong>一个卡尺读数能证明完整兼容吗？</strong> 合适的特征与方法可以贡献尺寸证据，但不能验证整个循环。</p>
+<p><strong>“适用 V2”完全没有价值吗？</strong> 有价值，它是起点，需要继续补充具体型号信息。</p>
+<p><strong>为什么保留版本记录？</strong> 名称熟悉的产品，也可能在设计变更后改变接口，应知道实际检查的是哪一版。</p>
+<section class="reference-list"><h2 id="references">资料档案</h2><ol><li id="ref-polarstar-fit"><a href="https://polarstarairsoft.com/pages/helpcenter">PolarStar — compatibility and nozzle guidance</a></li><li id="ref-marui-ak-manual"><a href="https://www.tokyo-marui.co.jp/support/manuals/electric/28/">Tokyo Marui — official AK47 manual page</a></li><li id="ref-nist-traceability"><a href="https://www.nist.gov/metrology/metrological-traceability">NIST — metrological traceability</a></li><li id="ref-gate-ngrs-fit"><a href="https://us.gatee.eu/products/titan-v2-ngrs">GATE — TITAN V2 NGRS EXPERT compatibility list</a></li></ol></section></article></div>
+  <section class="related"><p class="eyebrow">继续阅读</p><h2>沿着兴趣，继续深入</h2><div class="story-grid"><a class="story-card" data-category="gearbox" data-search="AEG 波箱内部究竟有什么？ 五个协同系统，以及 V2 与 V3 的结构差异 Inside an AEG Gearbox 深入波箱结构" href="../zh/inside-aeg-gearboxes.html"><span class="section-label">深入波箱结构</span><h3>AEG 波箱内部究竟有什么？</h3><p>五个协同系统，以及 V2 与 V3 的结构差异</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="喷嘴、拨弹片与供弹时序 弹丸到位与气路封闭，必须在时间上配合 Nozzle, Tappet &amp; Feeding Timing 深入波箱结构" href="../zh/nozzle-tappet-feeding.html"><span class="section-label">深入波箱结构</span><h3>喷嘴、拨弹片与供弹时序</h3><p>弹丸到位与气路封闭，必须在时间上配合</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="engineering" data-search="怎样判断一件零件的制造质量？ 把材料、工艺、尺寸与验证证据连起来看 What Makes a Quality Component? 材料与工程" href="../zh/materials-manufacturing-quality.html"><span class="section-label">材料与工程</span><h3>怎样判断一件零件的制造质量？</h3><p>把材料、工艺、尺寸与验证证据连起来看</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a></div></section></main><footer><div><strong>ZEBRA BROS</strong><p>Zebra Bros Airsoft 图文知识专栏</p></div><p>知识专栏</p><p>© 2026 Zebra Bros<br><a href="../credits.zh.html">图片与资料署名</a></p></footer><script src="../assets/site.js?v=61a37d2371" defer></script></body></html>

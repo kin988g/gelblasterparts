@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="把速度、能量和频率放回各自的位置"><title>FPS、焦耳与 RPS，分别说明什么？ · Zebra Bros</title><link rel="alternate" hreflang="en" href="../en/fps-joules-rps.html"><link rel="alternate" hreflang="es-ES" href="../es/fps-joules-rps.html"><link rel="alternate" hreflang="pt-PT" href="../pt/fps-joules-rps.html"><link rel="alternate" hreflang="fr-FR" href="../fr/fps-joules-rps.html"><link rel="alternate" hreflang="de-DE" href="../de/fps-joules-rps.html"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=da24c3f917"></head><body><a class="skip" href="#main">跳至正文</a><header class="masthead"><a href="../index.zh.html" aria-label="Zebra Bros · 知识专栏"><img src="../assets/zebra-bros-logo-v4.png" alt="Zebra Bros" width="192" height="64"></a><nav aria-label="主导航"><a class="guide-nav" href="../index.zh.html#library">知识专栏</a><a href="../index.zh.html#about">关于</a><details class="language-picker"><summary aria-label="语言 · 中文">中文</summary><ul><li><a href="../en/fps-joules-rps.html" lang="en" hreflang="en">English</a></li><li><a href="../zh/fps-joules-rps.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a></li><li><a href="../es/fps-joules-rps.html" lang="es-ES" hreflang="es-ES">Español</a></li><li><a href="../pt/fps-joules-rps.html" lang="pt-PT" hreflang="pt-PT">Português</a></li><li><a href="../fr/fps-joules-rps.html" lang="fr-FR" hreflang="fr-FR">Français</a></li><li><a href="../de/fps-joules-rps.html" lang="de-DE" hreflang="de-DE">Deutsch</a></li></ul></details></nav></header><main id="main"><div class="article-heading"><a class="back-link" href="../index.zh.html#library">← 全部</a><p class="eyebrow">探索动力原理 / ZEBRA BROS</p><h1>FPS、焦耳与 RPS，分别说明什么？</h1><p class="article-dek">把速度、能量和频率放回各自的位置</p><div class="article-rule"><span>知识专栏</span><span>图解 · 原理 · 细节</span></div></div>
+  <div class="article-layout"><aside class="contents"><p>本文导览</p><nav aria-label="文章目录"><a href="#section-1">三个数字，描述三件不同的事</a><a href="#section-2">计算动能，质量不能省略</a><a href="#section-3">RPS 是频率，不是弹丸速度</a><a href="#section-4">效率必须先定义边界</a><a href="#section-5">一份有用的测试记录应包含什么？</a><a href="#section-6">常见问题</a><a href="#references">资料档案</a></nav></aside><article class="prose"><h2 id="section-1">三个数字，描述三件不同的事</h2>
+<p>FPS 是英尺每秒表示的速度；焦耳表示能量；RPS 是 rounds per second 的缩写，表示每秒发射次数。三个量不能相互替代。比较时如果没有弹丸质量、测量条件或“速率”的定义，结论就不完整。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>物理量</th>
+<th>常见单位</th>
+<th>回答什么问题？</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="物理量"><span class="cell-value">弹丸速度</span></td>
+<td data-label="常见单位"><span class="cell-value">ft/s，常写作 FPS；或 m/s</span></td>
+<td data-label="回答什么问题？"><span class="cell-value">BB 在测量位置移动多快？</span></td>
+</tr>
+<tr>
+<td data-label="物理量"><span class="cell-value">动能</span></td>
+<td data-label="常见单位"><span class="cell-value">J</span></td>
+<td data-label="回答什么问题？"><span class="cell-value">BB 在该处具有多少平动动能？</span></td>
+</tr>
+<tr>
+<td data-label="物理量"><span class="cell-value">发射频率</span></td>
+<td data-label="常见单位"><span class="cell-value">发/秒，即 RPS</span></td>
+<td data-label="回答什么问题？"><span class="cell-value">指定时间内发生多少次发射？</span></td>
+</tr>
+</tbody></table></div>
+<p>速度换算使用 <code>1 ft/s = 0.3048 m/s</code>。焦耳是 SI 能量单位，并不是速度的另一个名称。<a class="source-cite" href="#ref-nist-si" aria-label="NIST — SI quantity and unit conventions">[1]</a></p>
+<h2 id="section-2">计算动能，质量不能省略</h2>
+<p>经典平动动能为 <code>E = ½ mv²</code>，质量使用千克，速度使用米每秒。0.20 g BB 的质量是 0.00020 kg；以 90 m/s 运动时，计算动能为 0.81 J。同样速度下，0.25 g BB 约为 1.01 J。<a class="source-cite" href="#ref-openstax-kinetic" aria-label="OpenStax — kinetic energy">[2]</a></p>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/metrics.zh.svg" aria-label="查看清晰大图"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/metrics.zh.mobile.svg"><img src="../assets/diagrams/metrics.zh.svg" alt="质量、速度与计算动能示例"></picture></a><figcaption>用于解释公式的原创计算组合，Zebra Bros 原创图。数值不是产品实测，也不是活动限值。 <a class="figure-open" href="../assets/diagrams/metrics.zh.svg">查看清晰大图 ↗</a></figcaption></figure>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>质量</th>
+<th>速度</th>
+<th>计算动能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="质量"><span class="cell-value">0.20 g</span></td>
+<td data-label="速度"><span class="cell-value">90 m/s</span></td>
+<td data-label="计算动能"><span class="cell-value">0.81 J</span></td>
+</tr>
+<tr>
+<td data-label="质量"><span class="cell-value">0.25 g</span></td>
+<td data-label="速度"><span class="cell-value">90 m/s</span></td>
+<td data-label="计算动能"><span class="cell-value">1.01 J</span></td>
+</tr>
+<tr>
+<td data-label="质量"><span class="cell-value">0.20 g</span></td>
+<td data-label="速度"><span class="cell-value">100 m/s</span></td>
+<td data-label="计算动能"><span class="cell-value">1.00 J</span></td>
+</tr>
+</tbody></table></div>
+<p>质量固定时，能量随速度平方变化；速度固定时，能量随质量线性变化。但真实设备更换弹丸后，不一定还能保持相同速度。质量可能改变弹丸与空气脉冲、内管之间的作用，因此结果需要对应到实际指定弹丸测量。</p>
+<div class="photo-grid"><figure class="photo-figure" id="photo-chat-bb-mass-label" style="--photo-ratio:1147/860"><a class="photo-link" href="../assets/photos/chat-bb-mass-label.jpg" aria-label="查看大图"><img width="1147" height="860" decoding="async" src="../assets/photos/chat-bb-mass-label.jpg" alt="BB 包装同时标有 6 mm 和 0.2 g，分别表示直径和质量"></a><figcaption><span class="photo-caption-copy">BB 包装同时标有 6 mm 和 0.2 g，分别表示直径和质量。动能计算用到的是质量。</span><span class="photo-caption-meta">摄影：Erik1980 at Dutch Wikipedia，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。 <a href="https://commons.wikimedia.org/wiki/File:BB-pellets.JPG">原始出处</a> 原聊天配图 1.1/013。 <a class="figure-open" href="../assets/photos/chat-bb-mass-label.jpg">查看大图 ↗</a></span></figcaption></figure>
+
+</div><h2 id="section-3">RPS 是频率，不是弹丸速度</h2>
+<p>RPS 可以描述指定时间内的平均发射次数。理论机械循环频率，与实际有效发射频率，也可能不同；供弹中断、控制行为和统计区间，都会影响计数结果。</p>
+<p>如果平均每秒发生 10 次事件，平均事件间隔就是 0.10 s。这不能直接说明扳机响应时间，因为从输入到首次事件的延迟，是另一个量。电机空载 RPM 同样属于不同测量。</p>
+<h2 id="section-4">效率必须先定义边界</h2>
+<p>效率是在相同边界和时间范围内，有用输出与对应输入之比。电动系统一次事件的电能输入，可以表示为 <code>E_in = ∫V(t)I(t)dt</code>；弹丸动能可以作为一种输出。对应比值为 <code>η = E_out/E_in</code>。</p>
+<p>电池 mAh 只说明电量容量，不能独立代表能量，还要考虑电压与工作条件。气动系统也需要定义输入能量模型；一瓶气能够使用多少次，是实用的使用指标，但不能自动等同于热力学效率。</p>
+<figure class="photo-figure" id="photo-nimh-battery" style="--photo-ratio:2048/1536"><a class="photo-link" href="../assets/photos/nimh-battery.jpg" aria-label="查看大图"><img width="2048" height="1536" decoding="async" src="../assets/photos/nimh-battery.jpg" alt="电池组属于能量输入组件"></a><figcaption><span class="photo-caption-copy">电池组属于能量输入组件。容量标记与弹丸动能，描述的是不同物理量。</span><span class="photo-caption-meta">摄影：BrokenSphere，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>。 <a href="https://commons.wikimedia.org/wiki/File:Tenergy_9.6V_1400_mAh_battery_pack.JPG">原始出处</a> <a class="figure-open" href="../assets/photos/nimh-battery.jpg">查看大图 ↗</a></span></figcaption></figure>
+<h2 id="section-5">一份有用的测试记录应包含什么？</h2>
+<p>记录实际组合、弹种与质量、测量位置、仪器、工作状态、环境条件和连续读数。除了平均值，也应说明变化范围。重复序列比单个特别高或特别低的数字更有解释力。</p>
+<p>活动数值限值属于组织者与适用规则。本文解释物理量，不设定通用合格动能或发射频率。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>教学记录示例</th>
+<th>记录内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="教学记录示例"><span class="cell-value">样品与条件</span></td>
+<td data-label="记录内容"><span class="cell-value">教学样品 A，0.20 g BB，同一测量位置与条件</span></td>
+</tr>
+<tr>
+<td data-label="教学记录示例"><span class="cell-value">速度读数</span></td>
+<td data-label="记录内容"><span class="cell-value">89、90、91 m/s</span></td>
+</tr>
+<tr>
+<td data-label="教学记录示例"><span class="cell-value">结果摘要</span></td>
+<td data-label="记录内容"><span class="cell-value">平均速度 90 m/s，速度范围 89–91 m/s，逐次动能约为 0.79、0.81、0.83 J</span></td>
+</tr>
+</tbody></table></div>
+<p>以上为演示记录格式的计算数据。实际记录还需填写仪器、样品型号、环境和工作状态。</p>
+<h2 id="section-6">常见问题</h2>
+<p><strong>同样 FPS 会有不同动能吗？</strong> 会，弹丸质量不同即可产生不同结果。</p>
+<p><strong>RPS 较高，是否代表每次能量较大？</strong> 不是。频率与单次能量是两个量。</p>
+<p><strong>更换弹丸后能否默认动能恒定？</strong> 不能。真实机构的传递结果可能随弹丸相互作用改变，需要对应测量。</p>
+<section class="reference-list"><h2 id="references">资料档案</h2><ol><li id="ref-nist-si"><a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-7-rules-and-style-conventions-expressing-values">NIST — SI quantity and unit conventions</a></li><li id="ref-openstax-kinetic"><a href="https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy">OpenStax — kinetic energy</a></li></ol></section></article></div>
+  <section class="related"><p class="eyebrow">继续阅读</p><h2>沿着兴趣，继续深入</h2><div class="story-grid"><a class="story-card" data-category="systems" data-search="Hop-up 为什么能改变弹丸轨迹？ 后旋、气流，以及简化图解的适用边界 Why Hop-up Changes Flight 探索动力原理" href="../zh/hop-up-and-flight.html"><span class="section-label">探索动力原理</span><h3>Hop-up 为什么能改变弹丸轨迹？</h3><p>后旋、气流，以及简化图解的适用边界</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="systems" data-search="四种动力方式，如何放在一起比较？ 从配套、环境与使用体验比较四种常见系统 Four Systems, Different Trade-offs 探索动力原理" href="../zh/comparing-power-systems.html"><span class="section-label">探索动力原理</span><h3>四种动力方式，如何放在一起比较？</h3><p>从配套、环境与使用体验比较四种常见系统</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="电机与齿轮：转速之外还有什么？ 传动系统需要同时理解速度、扭矩和负载 Motors, Gears &amp; Mechanical Load 深入波箱结构" href="../zh/motors-and-gears.html"><span class="section-label">深入波箱结构</span><h3>电机与齿轮：转速之外还有什么？</h3><p>传动系统需要同时理解速度、扭矩和负载</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a></div></section></main><footer><div><strong>ZEBRA BROS</strong><p>Zebra Bros Airsoft 图文知识专栏</p></div><p>知识专栏</p><p>© 2026 Zebra Bros<br><a href="../credits.zh.html">图片与资料署名</a></p></footer><script src="../assets/site.js?v=61a37d2371" defer></script></body></html>

@@ -1,0 +1,71 @@
+<!doctype html><html lang="de-DE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Mechanische Sperre, elektrischer Schaltvorgang und Zykluserkennung"><title>Was steuert die Gearbox? · Zebra Bros</title><link rel="alternate" hreflang="en" href="../en/gearbox-control-systems.html"><link rel="alternate" hreflang="zh-CN" href="../zh/gearbox-control-systems.html"><link rel="alternate" hreflang="es-ES" href="../es/gearbox-control-systems.html"><link rel="alternate" hreflang="pt-PT" href="../pt/gearbox-control-systems.html"><link rel="alternate" hreflang="fr-FR" href="../fr/gearbox-control-systems.html"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=da24c3f917"></head><body><a class="skip" href="#main">Zum Inhalt springen</a><div class="private">Übersetzung in redaktioneller Prüfung <span>ZEBRA BROS / FIELD GUIDE</span></div><header class="masthead"><a href="../index.de.html" aria-label="Zebra Bros · Airsoft-Leitfaden"><img src="../assets/zebra-bros-logo-v4.png" alt="Zebra Bros" width="192" height="64"></a><nav aria-label="Hauptnavigation"><a class="guide-nav" href="../index.de.html#library">Airsoft-Leitfaden</a><a href="../index.de.html#about">Über den Leitfaden</a><details class="language-picker"><summary aria-label="Sprache · Deutsch">Deutsch</summary><ul><li><a href="../en/gearbox-control-systems.html" lang="en" hreflang="en">English</a></li><li><a href="../zh/gearbox-control-systems.html" lang="zh-CN" hreflang="zh-CN">中文</a></li><li><a href="../es/gearbox-control-systems.html" lang="es-ES" hreflang="es-ES">Español</a></li><li><a href="../pt/gearbox-control-systems.html" lang="pt-PT" hreflang="pt-PT">Português</a></li><li><a href="../fr/gearbox-control-systems.html" lang="fr-FR" hreflang="fr-FR">Français</a></li><li><a href="../de/gearbox-control-systems.html" lang="de-DE" hreflang="de-DE" aria-current="page">Deutsch</a></li></ul></details></nav></header><main id="main"><div class="article-heading"><a class="back-link" href="../index.de.html#library">← Alle Beiträge</a><p class="eyebrow">Das Innenleben der Gearbox / ZEBRA BROS</p><h1>Was steuert die Gearbox?</h1><p class="article-dek">Mechanische Sperre, elektrischer Schaltvorgang und Zykluserkennung</p><div class="article-rule"><span>Airsoft-Leitfaden</span><span>Skizzen · Systeme · Details</span></div></div>
+  <div class="article-layout"><aside class="contents"><p>In diesem Beitrag</p><nav aria-label="Inhaltsverzeichnis"><a href="#section-1">Jedes Bauteil steuert eine eigene Funktion</a><a href="#section-2">Mechanische Sperre und Schaltung</a><a href="#section-3">Die klassische halbautomatische Abschaltung</a><a href="#section-4">Die Aufgabe der Rücklaufsperre</a><a href="#section-5">Was die Elektronik ergänzt</a><a href="#section-6">Wie man eine Steuerung einordnet</a><a href="#section-7">Häufige Fragen</a><a href="#references">Quellen</a></nav></aside><article class="prose"><h2 id="section-1">Jedes Bauteil steuert eine eigene Funktion</h2>
+<p>Abzug und Feuerwahlhebel melden die gewünschte Aktion. Die elektrische Schaltung versorgt den Motor mit Strom oder unterbricht ihn. Eine mechanische Sperre begrenzt die Rückwärtsdrehung. Eine Steuerung mit Zykluserkennung kann die Bewegung erfassen und den Zyklus beenden.</p>
+<p>Das sind separate Jobs. Ein Cut-off-Hebel, ein Anti-Reversal-Latch, ein Sear, ein MOSFET und eine elektronische Triggereinheit sind keine alternativen Namen für eine Komponente.</p>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/controls.de.svg" aria-label="Skizze in voller Größe öffnen"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/controls.de.mobile.svg"><img src="../assets/diagrams/controls.de.svg" alt="Separate Steuerungsfunktionen"></picture></a><figcaption>Funktionsreferenz, Zebra Bros Originalillustration. Panels beschreiben statt einer Sequenz von sechs Operationen unterschiedliche Arbeitsplätze. <a class="figure-open" href="../assets/diagrams/controls.de.svg">Skizze in voller Größe öffnen ↗</a></figcaption></figure>
+<h2 id="section-2">Mechanische Sperre und Schaltung</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Bezeichnung</th>
+<th>Typische Aufgabe</th>
+<th>Unterscheidung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Bezeichnung"><span class="cell-value">Abzug und Feuerwahlhebel</span></td>
+<td data-label="Typische Aufgabe"><span class="cell-value">Eingabe und Betriebsartwahl</span></td>
+<td data-label="Unterscheidung"><span class="cell-value">Die Eingabe meldet die gewünschte Aktion</span></td>
+</tr>
+<tr>
+<td data-label="Bezeichnung"><span class="cell-value">Kontakte oder Eingabeschalter</span></td>
+<td data-label="Typische Aufgabe"><span class="cell-value">Schalten oder erfassen je nach Bauart</span></td>
+<td data-label="Unterscheidung"><span class="cell-value">Ein Signalschalter kann mit geringem Strom arbeiten</span></td>
+</tr>
+<tr>
+<td data-label="Bezeichnung"><span class="cell-value">Cut-off Lever</span></td>
+<td data-label="Typische Aufgabe"><span class="cell-value">Teil der klassischen halbautomatischen Abschaltung</span></td>
+<td data-label="Unterscheidung"><span class="cell-value">Unterbricht den Zyklus</span></td>
+</tr>
+<tr>
+<td data-label="Bezeichnung"><span class="cell-value">Rücklaufsperre</span></td>
+<td data-label="Typische Aufgabe"><span class="cell-value">Begrenzt die Rückwärtsdrehung</span></td>
+<td data-label="Unterscheidung"><span class="cell-value">Erfüllt eine mechanische Haltefunktion</span></td>
+</tr>
+<tr>
+<td data-label="Bezeichnung"><span class="cell-value">Halteklinke</span></td>
+<td data-label="Typische Aufgabe"><span class="cell-value">Hält oder löst einen belasteten Mechanismus</span></td>
+<td data-label="Unterscheidung"><span class="cell-value">Der Begriff gilt für Bauarten mit dieser Funktion</span></td>
+</tr>
+<tr>
+<td data-label="Bezeichnung"><span class="cell-value">MOSFET</span></td>
+<td data-label="Typische Aufgabe"><span class="cell-value">Elektronischer Leistungsschalter</span></td>
+<td data-label="Unterscheidung"><span class="cell-value">Die Zykluserkennung erfordert zusätzliche Funktionen</span></td>
+</tr>
+<tr>
+<td data-label="Bezeichnung"><span class="cell-value">ETU</span></td>
+<td data-label="Typische Aufgabe"><span class="cell-value">Elektronische Abzugs- und Steuereinheit</span></td>
+<td data-label="Unterscheidung"><span class="cell-value">Die Funktionen hängen von Sensoren, Hardware und Firmware ab</span></td>
+</tr>
+</tbody></table></div>
+<p>Modelldiagramme zeigen, welche mechanischen Teile tatsächlich vorhanden sind. Die Begriffe sollten ihren Funktionen und der Namen des Herstellers folgen, anstatt eine lose Übersetzung von Ã1⁄4berwachtem Stück. <a class="source-cite" href="#ref-marui-ak-manual" aria-label="Tokyo Marui — official AK47 manual page">[1]</a></p>
+<h2 id="section-3">Die klassische halbautomatische Abschaltung</h2>
+<p>In einer konventionellen kontaktbasierten Anordnung ermöglicht Triggerbewegung Motorleistung. Ein Mechanismus, der mit dem Sektorgetriebe und dem Cut-off-Hebel verbunden ist, unterbricht das entsprechende Engagement während des Zyklus. Trigger Reset bereitet die Anordnung auf eine andere Anfrage vor.</p>
+<p>Die Unterbrechung ist ein elektrisches und mechanisches Ereignis, kein Versprechen, dass alle beweglichen Teile sofort ihren Schwung verlieren. Getriebeträgheit, Motorverhalten und die beladene Montage beeinflussen den Endzustand. Diese Unterscheidung hilft zu erklären, warum der Zyklus abgeschlossen werden kann nicht allein durch einen elektrischen Kreislauf beschrieben werden.</p>
+
+<h2 id="section-4">Die Aufgabe der Rücklaufsperre</h2>
+<p>Der Anti-Reversal-Lock greift eine Ratsche an. Er hält den Getriebezug zurück, wenn der beladene Mechanismus dazu neigt, ihn rückwärts zu fahren.</p>
+<p>Dies ist eine mechanische Haltefunktion. Es ersetzt nicht die Trigger, Selektor, Cut-off Anordnung oder elektronische Zykluslogik. Seine Paarungsgeometrie und seine Lage gehören immer noch zum exakten Getriebedesign.</p>
+<h2 id="section-5">Was die Elektronik ergänzt</h2>
+<p>Eine grundlegende MOSFET Schaltanordnung kann ein Low-Current-Steuersignal vom Motor-Power-Pfad trennen. Ein vollständigeres elektronisches Gerät kann auch Sensoren interpretieren und einen Zyklus verwalten. Gear-Positions-Sensing, Trigger-Sensing und Selektor-Sensing sind separate Eingänge, bei denen das Produkt sie liefert.</p>
+<p>Die Dokumentation von GATE bietet ein Herstellerbeispiel für die getriebebasierte Zykluserkennung. Es demonstriert das Prinzip. Unterstützte Funktionen und Motorkompatibilität müssen in der Dokumentation für die eigentliche Hardware und Firmware gelesen werden. <a class="source-cite" href="#ref-gate-cycle" aria-label="GATE — Control Station manual, v2.12">[2]</a></p>
+<p>Ein ETU kann daher MOSFETs enthalten, aber Ã1⁄4berzeugt ein MOSFETÃ¤hnlich nicht Ã1⁄4ber einen kompletten Sensor-basierten ETU. Ã¶ffentliche Features beweisen auch nicht Kompatibilität mit jedem Host oder Motortyp.</p>
+<figure class="photo-figure" id="photo-etu-leviathan-v2" style="--photo-ratio:2577/2106"><a class="photo-link" href="../assets/photos/etu-leviathan-v2.jpg" aria-label="Bild in voller Größe öffnen"><img width="2577" height="2106" decoding="async" src="../assets/photos/etu-leviathan-v2.jpg" alt="Eine elektronische Einheit JeffTron Leviathan V2"></a><figcaption><span class="photo-caption-copy">Eine elektronische Einheit JeffTron Leviathan V2. Eine komplette Steuerung ist mehr als das einzelne Schaltgerät MOSFET.</span><span class="photo-caption-meta">Foto: Jefftron.cz, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Leviathan-v2_top.jpg">Quelle</a> <a class="figure-open" href="../assets/photos/etu-leviathan-v2.jpg">Bild in voller Größe öffnen ↗</a></span></figcaption></figure>
+<h2 id="section-6">Wie man eine Steuerung einordnet</h2>
+<p>Identifizieren Sie die Input-, Sensor-, Entscheidungs- und Leistungsstufen. Dann identifizieren Sie die mechanischen Schnittstellen, die bleiben. Dies macht ein einfaches Kontaktsystem und ein modernes elektronisches System vergleichbar, ohne anzunehmen, dass ihre internen Teile austauschbar sind.</p>
+<h2 id="section-7">Häufige Fragen</h2>
+<p><strong>Ist der Cut-off-Hebel ein Sear?</strong> Diese Begriffe beschreiben verschiedene Funktionen und sollten nicht austauschbar verwendet werden.</p>
+<p><strong>Kontrolliert ein Anti-Reversal-Latch semi-auto?</strong> Seine direkte Aufgabe ist umgekehrte Zurückhaltung. Die Halb-Auto-Unterbrechung gehört zu einem anderen Teil der Kontrollanordnung.</p>
+<p><strong>Entfernt ein Controller den Bedarf an mechanischer Kompatibilität?</strong> Nein. Triggergeometrie, Selektorschnittstelle, Sensorposition, Verdrahtungsraum und unterstütztes Motorverhalten bleiben relevant.</p>
+<section class="reference-list"><h2 id="references">Quellen</h2><ol><li id="ref-marui-ak-manual"><a href="https://www.tokyo-marui.co.jp/support/manuals/electric/28/">Tokyo Marui — official AK47 manual page</a></li><li id="ref-gate-cycle"><a href="https://download.gatee.eu/images/gate/instrukcje/GCS_Manual_20161124.pdf">GATE — Control Station manual, v2.12</a></li></ol></section></article></div>
+  <section class="related"><p class="eyebrow">Weiterlesen</p><h2>Weitere Themen entdecken</h2><div class="story-grid"><a class="story-card" data-category="systems" data-search="Wie läuft ein AEG-Zyklus ab? Vom Motor und den Zahnrädern zu Feder und Druckluft How Does an AEG Work? So funktioniert es" href="../de/how-an-aeg-works.html"><span class="section-label">So funktioniert es</span><h3>Wie läuft ein AEG-Zyklus ab?</h3><p>Vom Motor und den Zahnrädern zu Feder und Druckluft</p><span class="read-link">Beitrag lesen <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="Motor, Zahnräder und mechanische Last Wie Drehzahl, Drehmoment und Last zusammenhängen Motors, Gears &amp; Mechanical Load Das Innenleben der Gearbox" href="../de/motors-and-gears.html"><span class="section-label">Das Innenleben der Gearbox</span><h3>Motor, Zahnräder und mechanische Last</h3><p>Wie Drehzahl, Drehmoment und Last zusammenhängen</p><span class="read-link">Beitrag lesen <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="Nozzle, Tappet Plate und Zuführtiming Die BB muss vor dem Luftimpuls in Position sein Nozzle, Tappet &amp; Feeding Timing Das Innenleben der Gearbox" href="../de/nozzle-tappet-feeding.html"><span class="section-label">Das Innenleben der Gearbox</span><h3>Nozzle, Tappet Plate und Zuführtiming</h3><p>Die BB muss vor dem Luftimpuls in Position sein</p><span class="read-link">Beitrag lesen <span aria-hidden="true">↗</span></span></a></div></section></main><footer><div><strong>ZEBRA BROS</strong><p>Illustrierter Leitfaden zu Airsoft-Systemen und ihrer Technik.</p></div><p>Airsoft-Leitfaden</p><p>© 2026 Zebra Bros<br><a href="../credits.de.html">Bilder und Bildnachweise</a></p></footer><script src="../assets/site.js?v=61a37d2371" defer></script></body></html>

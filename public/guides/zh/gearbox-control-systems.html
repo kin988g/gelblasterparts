@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="区分机械约束、电气开关与循环感知"><title>波箱靠什么控制动作？ · Zebra Bros</title><link rel="alternate" hreflang="en" href="../en/gearbox-control-systems.html"><link rel="alternate" hreflang="es-ES" href="../es/gearbox-control-systems.html"><link rel="alternate" hreflang="pt-PT" href="../pt/gearbox-control-systems.html"><link rel="alternate" hreflang="fr-FR" href="../fr/gearbox-control-systems.html"><link rel="alternate" hreflang="de-DE" href="../de/gearbox-control-systems.html"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=da24c3f917"></head><body><a class="skip" href="#main">跳至正文</a><header class="masthead"><a href="../index.zh.html" aria-label="Zebra Bros · 知识专栏"><img src="../assets/zebra-bros-logo-v4.png" alt="Zebra Bros" width="192" height="64"></a><nav aria-label="主导航"><a class="guide-nav" href="../index.zh.html#library">知识专栏</a><a href="../index.zh.html#about">关于</a><details class="language-picker"><summary aria-label="语言 · 中文">中文</summary><ul><li><a href="../en/gearbox-control-systems.html" lang="en" hreflang="en">English</a></li><li><a href="../zh/gearbox-control-systems.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a></li><li><a href="../es/gearbox-control-systems.html" lang="es-ES" hreflang="es-ES">Español</a></li><li><a href="../pt/gearbox-control-systems.html" lang="pt-PT" hreflang="pt-PT">Português</a></li><li><a href="../fr/gearbox-control-systems.html" lang="fr-FR" hreflang="fr-FR">Français</a></li><li><a href="../de/gearbox-control-systems.html" lang="de-DE" hreflang="de-DE">Deutsch</a></li></ul></details></nav></header><main id="main"><div class="article-heading"><a class="back-link" href="../index.zh.html#library">← 全部</a><p class="eyebrow">深入波箱结构 / ZEBRA BROS</p><h1>波箱靠什么控制动作？</h1><p class="article-dek">区分机械约束、电气开关与循环感知</p><div class="article-rule"><span>知识专栏</span><span>图解 · 原理 · 细节</span></div></div>
+  <div class="article-layout"><aside class="contents"><p>本文导览</p><nav aria-label="文章目录"><a href="#section-1">不同零件，控制不同的事情</a><a href="#section-2">机械约束与电气开关</a><a href="#section-3">传统半自动怎样处理一次请求？</a><a href="#section-4">止逆片做什么？</a><a href="#section-5">电子控制可以增加什么？</a><a href="#section-6">分层阅读控制描述</a><a href="#section-7">常见问题</a><a href="#references">资料档案</a></nav></aside><article class="prose"><h2 id="section-1">不同零件，控制不同的事情</h2>
+<p>AEG 中存在不止一种控制。扳机与快慢机表达使用请求；电气开关控制电机电源；机械约束可以限制不需要的反向运动；具有循环感知能力的控制器，则可以观察动作并决定事件如何结束。</p>
+<p>它们承担不同任务。半自动断电杆、止逆片、阻铁、MOSFET 与电子扳机单元，不能相互当作同义词。</p>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/controls.zh.svg" aria-label="查看清晰大图"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/controls.zh.mobile.svg"><img src="../assets/diagrams/controls.zh.svg" alt="分别识别控制任务"></picture></a><figcaption>控制功能速查，Zebra Bros 原创。面板描述不同职责，不表示六步连续操作。 <a class="figure-open" href="../assets/diagrams/controls.zh.svg">查看清晰大图 ↗</a></figcaption></figure>
+<h2 id="section-2">机械约束与电气开关</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>常见功能</th>
+<th>需要区分什么？</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="名称"><span class="cell-value">扳机与快慢机</span></td>
+<td data-label="常见功能"><span class="cell-value">输入及工作模式选择</span></td>
+<td data-label="需要区分什么？"><span class="cell-value">请求输入不等于功率开关</span></td>
+</tr>
+<tr>
+<td data-label="名称"><span class="cell-value">触点或输入开关</span></td>
+<td data-label="常见功能"><span class="cell-value">按设计完成通断或感知</span></td>
+<td data-label="需要区分什么？"><span class="cell-value">小信号开关不一定承载电机电流</span></td>
+</tr>
+<tr>
+<td data-label="名称"><span class="cell-value">Cut-off Lever 半自动断电杆</span></td>
+<td data-label="常见功能"><span class="cell-value">传统半自动中断机构的一环</span></td>
+<td data-label="需要区分什么？"><span class="cell-value">不是止逆片</span></td>
+</tr>
+<tr>
+<td data-label="名称"><span class="cell-value">Anti-Reversal Latch 止逆片</span></td>
+<td data-label="常见功能"><span class="cell-value">限制对应传动路径反向运动</span></td>
+<td data-label="需要区分什么？"><span class="cell-value">不独立计数或发出发射请求</span></td>
+</tr>
+<tr>
+<td data-label="名称"><span class="cell-value">Sear 阻铁</span></td>
+<td data-label="常见功能"><span class="cell-value">在适用结构中保持或释放受载机构</span></td>
+<td data-label="需要区分什么？"><span class="cell-value">不能泛指全部 AEG 控制杆</span></td>
+</tr>
+<tr>
+<td data-label="名称"><span class="cell-value">MOSFET</span></td>
+<td data-label="常见功能"><span class="cell-value">电子功率开关器件</span></td>
+<td data-label="需要区分什么？"><span class="cell-value">有它不等于具有循环检测</span></td>
+</tr>
+<tr>
+<td data-label="名称"><span class="cell-value">ETU 电子扳机/控制单元</span></td>
+<td data-label="常见功能"><span class="cell-value">解释输入并控制动作</span></td>
+<td data-label="需要区分什么？"><span class="cell-value">功能取决于传感、硬件及固件</span></td>
+</tr>
+</tbody></table></div>
+<p>具体结构图用来确认实际存在的机械零件，术语应跟随其功能与厂商命名，避免把不同部件都笼统翻译为“控制片”。<a class="source-cite" href="#ref-marui-ak-manual" aria-label="Tokyo Marui — official AK47 manual page">[1]</a></p>
+<h2 id="section-3">传统半自动怎样处理一次请求？</h2>
+<p>典型触点式结构中，扳机动作使电机获得电源，与扇形齿轮和断电杆关联的机构，在循环中解除对应啮合或通断关系。扳机复位后，再准备接受下一次请求。</p>
+<p>这种中断是电气与机械事件，不能保证所有运动零件立即失去动量。齿轮惯性、电机表现及受载组件，都会影响最终状态。完整循环不能只靠一张电路图解释。</p>
+
+<h2 id="section-4">止逆片做什么？</h2>
+<p>止逆片与棘齿配合。在受载机构试图带动齿轮倒转时，止逆片限制这种反向运动。</p>
+<p>这是一项机械保持任务，不能替代扳机、快慢机、半自动断电或电子循环逻辑。它的配合几何及安装位置，仍属于具体波箱设计。</p>
+<h2 id="section-5">电子控制可以增加什么？</h2>
+<p>基础 MOSFET 开关结构，可以把小电流控制信号与电机功率路径分开。更完整的电子单元，还可能解释传感器并管理循环。产品若具备相关功能，齿轮位置、扳机和快慢机，可以分别成为输入。</p>
+<p>GATE 文档提供了齿轮循环检测的厂商实例。它说明原理，具体支持功能和电机兼容性，仍要查看实际硬件及固件资料。<a class="source-cite" href="#ref-gate-cycle" aria-label="GATE — Control Station manual, v2.12">[2]</a></p>
+<p>因此，ETU 可以包含 MOSFET，但“有 MOSFET”不等于“具有完整传感控制 ETU”。可编程功能也不能证明任意整机或电机均兼容。</p>
+<figure class="photo-figure" id="photo-etu-leviathan-v2" style="--photo-ratio:2577/2106"><a class="photo-link" href="../assets/photos/etu-leviathan-v2.jpg" aria-label="查看大图"><img width="2577" height="2106" decoding="async" src="../assets/photos/etu-leviathan-v2.jpg" alt="JeffTron Leviathan V2 电子单元实物"></a><figcaption><span class="photo-caption-copy">JeffTron Leviathan V2 电子单元实物。完整控制板不能与单个 MOSFET 器件等同。</span><span class="photo-caption-meta">摄影：Jefftron.cz，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>。 <a href="https://commons.wikimedia.org/wiki/File:Leviathan-v2_top.jpg">原始出处</a> <a class="figure-open" href="../assets/photos/etu-leviathan-v2.jpg">查看大图 ↗</a></span></figcaption></figure>
+<h2 id="section-6">分层阅读控制描述</h2>
+<p>先识别输入、感知、决策和功率环节，再识别仍然存在的机械接口。这样可以比较传统触点与现代电子系统，同时保留各自结构差异。</p>
+<h2 id="section-7">常见问题</h2>
+<p><strong>Cut-off Lever 就是阻铁吗？</strong> 两个词描述不同功能，不能互换。</p>
+<p><strong>止逆片控制半自动吗？</strong> 它直接承担反向约束；半自动中断属于另一项控制任务。</p>
+<p><strong>控制器能消除机械适配问题吗？</strong> 不能。扳机几何、快慢机接口、传感位置、走线空间及支持的电机行为仍然重要。</p>
+<section class="reference-list"><h2 id="references">资料档案</h2><ol><li id="ref-marui-ak-manual"><a href="https://www.tokyo-marui.co.jp/support/manuals/electric/28/">Tokyo Marui — official AK47 manual page</a></li><li id="ref-gate-cycle"><a href="https://download.gatee.eu/images/gate/instrukcje/GCS_Manual_20161124.pdf">GATE — Control Station manual, v2.12</a></li></ol></section></article></div>
+  <section class="related"><p class="eyebrow">继续阅读</p><h2>沿着兴趣，继续深入</h2><div class="story-grid"><a class="story-card" data-category="systems" data-search="AEG 如何完成一次工作循环？ 沿着电流、齿轮、弹簧与空气寻找答案 How Does an AEG Work? 探索动力原理" href="../zh/how-an-aeg-works.html"><span class="section-label">探索动力原理</span><h3>AEG 如何完成一次工作循环？</h3><p>沿着电流、齿轮、弹簧与空气寻找答案</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="电机与齿轮：转速之外还有什么？ 传动系统需要同时理解速度、扭矩和负载 Motors, Gears &amp; Mechanical Load 深入波箱结构" href="../zh/motors-and-gears.html"><span class="section-label">深入波箱结构</span><h3>电机与齿轮：转速之外还有什么？</h3><p>传动系统需要同时理解速度、扭矩和负载</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="喷嘴、拨弹片与供弹时序 弹丸到位与气路封闭，必须在时间上配合 Nozzle, Tappet &amp; Feeding Timing 深入波箱结构" href="../zh/nozzle-tappet-feeding.html"><span class="section-label">深入波箱结构</span><h3>喷嘴、拨弹片与供弹时序</h3><p>弹丸到位与气路封闭，必须在时间上配合</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a></div></section></main><footer><div><strong>ZEBRA BROS</strong><p>Zebra Bros Airsoft 图文知识专栏</p></div><p>知识专栏</p><p>© 2026 Zebra Bros<br><a href="../credits.zh.html">图片与资料署名</a></p></footer><script src="../assets/site.js?v=61a37d2371" defer></script></body></html>

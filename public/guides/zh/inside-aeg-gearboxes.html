@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="五个协同系统，以及 V2 与 V3 的结构差异"><title>AEG 波箱内部究竟有什么？ · Zebra Bros</title><link rel="alternate" hreflang="en" href="../en/inside-aeg-gearboxes.html"><link rel="alternate" hreflang="es-ES" href="../es/inside-aeg-gearboxes.html"><link rel="alternate" hreflang="pt-PT" href="../pt/inside-aeg-gearboxes.html"><link rel="alternate" hreflang="fr-FR" href="../fr/inside-aeg-gearboxes.html"><link rel="alternate" hreflang="de-DE" href="../de/inside-aeg-gearboxes.html"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=da24c3f917"></head><body><a class="skip" href="#main">跳至正文</a><header class="masthead"><a href="../index.zh.html" aria-label="Zebra Bros · 知识专栏"><img src="../assets/zebra-bros-logo-v4.png" alt="Zebra Bros" width="192" height="64"></a><nav aria-label="主导航"><a class="guide-nav" href="../index.zh.html#library">知识专栏</a><a href="../index.zh.html#about">关于</a><details class="language-picker"><summary aria-label="语言 · 中文">中文</summary><ul><li><a href="../en/inside-aeg-gearboxes.html" lang="en" hreflang="en">English</a></li><li><a href="../zh/inside-aeg-gearboxes.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a></li><li><a href="../es/inside-aeg-gearboxes.html" lang="es-ES" hreflang="es-ES">Español</a></li><li><a href="../pt/inside-aeg-gearboxes.html" lang="pt-PT" hreflang="pt-PT">Português</a></li><li><a href="../fr/inside-aeg-gearboxes.html" lang="fr-FR" hreflang="fr-FR">Français</a></li><li><a href="../de/inside-aeg-gearboxes.html" lang="de-DE" hreflang="de-DE">Deutsch</a></li></ul></details></nav></header><main id="main"><div class="article-heading"><a class="back-link" href="../index.zh.html#library">← 全部</a><p class="eyebrow">深入波箱结构 / ZEBRA BROS</p><h1>AEG 波箱内部究竟有什么？</h1><p class="article-dek">五个协同系统，以及 V2 与 V3 的结构差异</p><div class="article-rule"><span>知识专栏</span><span>图解 · 原理 · 细节</span></div></div>
+  <div class="article-layout"><aside class="contents"><p>本文导览</p><nav aria-label="文章目录"><a href="#section-1">波箱，首先是一组相互配合的关系</a><a href="#section-2">五个系统的功能地图</a><a href="#section-3">在打开的波箱里识别功能</a><a href="#section-4">V2 与 V3 分别描述什么？</a><a href="#section-5">为什么壳体很重要？</a><a href="#section-6">Field Reference｜按功能阅读零件名</a><a href="#section-7">常见问题</a><a href="#references">资料档案</a></nav></aside><article class="prose"><h2 id="section-1">波箱，首先是一组相互配合的关系</h2>
+<p>AEG 波箱不只是一只装着零件的壳体。它定位运动组件、支承载荷，并把能量传递与弹丸到达协调起来。理解典型结构，可以分成五个相互联系的功能系统：传动、弹性储能、压气、供弹和控制。</p>
+<p>壳体同时支承这五个系统。定位特征、轴支承、导向表面及外部安装接口，让独立零件形成一个工作机构。零件照片说明里面有什么，功能图则解释它们为什么需要彼此配合。</p>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/gearbox-map.zh.svg" aria-label="查看清晰大图"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/gearbox-map.zh.mobile.svg"><img src="../assets/diagrams/gearbox-map.zh.svg" alt="波箱内部五个功能系统"></picture></a><figcaption>五个系统及支承它们的壳体，Zebra Bros 原创功能图。面板位置不代表真实内部布局。 <a class="figure-open" href="../assets/diagrams/gearbox-map.zh.svg">查看清晰大图 ↗</a></figcaption></figure>
+
+<h2 id="section-2">五个系统的功能地图</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>系统</th>
+<th>常见零件</th>
+<th>核心关系</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="系统"><span class="cell-value">传动</span></td>
+<td data-label="常见零件"><span class="cell-value">电机小齿轮、伞齿、中间齿、扇形齿</span></td>
+<td data-label="核心关系"><span class="cell-value">将旋转传递到活塞齿条</span></td>
+</tr>
+<tr>
+<td data-label="系统"><span class="cell-value">弹性储能</span></td>
+<td data-label="常见零件"><span class="cell-value">主弹簧及导向件</span></td>
+<td data-label="核心关系"><span class="cell-value">活塞移动时，弹簧力逐渐增加</span></td>
+</tr>
+<tr>
+<td data-label="系统"><span class="cell-value">压气</span></td>
+<td data-label="常见零件"><span class="cell-value">活塞头、气缸与气缸头</span></td>
+<td data-label="核心关系"><span class="cell-value">活塞运动形成工作空气脉冲</span></td>
+</tr>
+<tr>
+<td data-label="系统"><span class="cell-value">供弹</span></td>
+<td data-label="常见零件"><span class="cell-value">拨弹片与喷嘴</span></td>
+<td data-label="核心关系"><span class="cell-value">协调供弹开放与气路封闭</span></td>
+</tr>
+<tr>
+<td data-label="系统"><span class="cell-value">控制</span></td>
+<td data-label="常见零件"><span class="cell-value">扳机、断电结构或电子控制</span></td>
+<td data-label="核心关系"><span class="cell-value">将输入转换成受控工作事件</span></td>
+</tr>
+</tbody></table></div>
+<p>这五组是解释模型，不是所有厂商通用的分类标准。一些零件跨越多个边界：喷嘴同时参与供弹和气路，扇形齿轮既驱动活塞，也常用于协调拨弹片。</p>
+
+<h2 id="section-3">在打开的波箱里识别功能</h2>
+<p>电池给电机供电，经齿轮将旋转传到活塞齿条，使活塞后移、弹簧储能。释放后，活塞压缩空气，空气经出口及喷嘴进入弹室与内管方向。</p>
+<p>对照上面的打开波箱照片，可以先认出上方的气缸与弹簧、下方的齿轮，再用功能表找出供弹和控制部件。喷嘴和扇形齿轮各自连接两组功能，因此零件位置和动作时序需要一起理解。</p>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/aeg-energy.zh.svg" aria-label="查看清晰大图"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/aeg-energy.zh.mobile.svg"><img src="../assets/diagrams/aeg-energy.zh.svg" alt="典型 AEG 的能量传递"></picture></a><figcaption>本图仅表示能量路径，Zebra Bros 原创。供弹与控制在旁路协同，不能简单当成额外的能量转换步骤。 <a class="figure-open" href="../assets/diagrams/aeg-energy.zh.svg">查看清晰大图 ↗</a></figcaption></figure>
+<h2 id="section-4">V2 与 V3 分别描述什么？</h2>
+<p>V2、V3 是熟悉的波箱架构家族，都可以完成弹簧活塞工作。壳体与控制安排不同，以适应不同整机形态。编号不是质量分数，也不是所有零件可以互换的保证。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>方面</th>
+<th>常见 V2 形式</th>
+<th>常见 V3 形式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="方面"><span class="cell-value">熟悉的整机例子</span></td>
+<td data-label="常见 V2 形式"><span class="cell-value">许多 M4 风格 AEG</span></td>
+<td data-label="常见 V3 形式"><span class="cell-value">许多 AK 风格 AEG</span></td>
+</tr>
+<tr>
+<td data-label="方面"><span class="cell-value">电机支承</span></td>
+<td data-label="常见 V2 形式"><span class="cell-value">常与握把接口关联</span></td>
+<td data-label="常见 V3 形式"><span class="cell-value">常采用关联于波箱的电机架</span></td>
+</tr>
+<tr>
+<td data-label="方面"><span class="cell-value">壳体与控制</span></td>
+<td data-label="常见 V2 形式"><span class="cell-value">适应具体整机的安装布局</span></td>
+<td data-label="常见 V3 形式"><span class="cell-value">壳体、扳机与安装几何不同</span></td>
+</tr>
+<tr>
+<td data-label="方面"><span class="cell-value">共有原理</span></td>
+<td data-label="常见 V2 形式"><span class="cell-value">齿轮为弹簧活塞机构储能</span></td>
+<td data-label="常见 V3 形式"><span class="cell-value">齿轮为弹簧活塞机构储能</span></td>
+</tr>
+<tr>
+<td data-label="方面"><span class="cell-value">适配结论</span></td>
+<td data-label="常见 V2 形式"><span class="cell-value">仍要明确具体型号</span></td>
+<td data-label="常见 V3 形式"><span class="cell-value">仍要明确具体型号</span></td>
+</tr>
+</tbody></table></div>
+<p>这些是常见形式，不能覆盖所有专用设计与版本变更。实际整机应查看对应厂商资料；转换机构的兼容指南，也可以帮助识别需要核对哪些接口。<a class="source-cite" href="#ref-marui-ak-manual" aria-label="Tokyo Marui — official AK47 manual page">[1]</a> <a class="source-cite" href="#ref-polarstar-fit" aria-label="PolarStar — compatibility and nozzle guidance">[2]</a></p>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/v2-v3.zh.svg" aria-label="查看清晰大图"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/v2-v3.zh.mobile.svg"><img src="../assets/diagrams/v2-v3.zh.svg" alt="V2、V3 的结构识别问题"></picture></a><figcaption>架构对照，Zebra Bros 原创。不指定标准尺寸，也不保证某组零件通用。 <a class="figure-open" href="../assets/diagrams/v2-v3.zh.svg">查看清晰大图 ↗</a></figcaption></figure>
+<h2 id="section-5">为什么壳体很重要？</h2>
+<p>壳体不仅起到包围作用，还建立齿轮轴、活塞导轨、气缸支承、扳机零件与外部安装点的位置关系。蓄能与释放过程中，载荷经过这些支承传递。</p>
+<p>外观坚固，不能自动证明定位准确。材料、加工、几何与尺寸控制，需要分别理解。同样，一个功能熟悉的替换零件，也可能与壳体或另一配合件冲突。</p>
+
+<h2 id="section-6">Field Reference｜按功能阅读零件名</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="术语"><span class="cell-value">Pinion / Bevel / Spur / Sector</span></td>
+<td data-label="含义"><span class="cell-value">小齿轮、伞齿、中间齿及扇形齿，构成典型传动路径</span></td>
+</tr>
+<tr>
+<td data-label="术语"><span class="cell-value">Piston Rack</span></td>
+<td data-label="含义"><span class="cell-value">接受齿轮间歇驱动的活塞齿条</span></td>
+</tr>
+<tr>
+<td data-label="术语"><span class="cell-value">Piston Head</span></td>
+<td data-label="含义"><span class="cell-value">参与运动压气与密封的活塞头</span></td>
+</tr>
+<tr>
+<td data-label="术语"><span class="cell-value">Cylinder Head</span></td>
+<td data-label="含义"><span class="cell-value">固定于压气出口侧的气缸头</span></td>
+</tr>
+<tr>
+<td data-label="术语"><span class="cell-value">Spring Guide</span></td>
+<td data-label="含义"><span class="cell-value">定位和支承主弹簧的导向件</span></td>
+</tr>
+<tr>
+<td data-label="术语"><span class="cell-value">Tappet Plate</span></td>
+<td data-label="含义"><span class="cell-value">将驱动事件连接到喷嘴运动的拨弹片</span></td>
+</tr>
+<tr>
+<td data-label="术语"><span class="cell-value">Nozzle</span></td>
+<td data-label="含义"><span class="cell-value">可动空气连接与供弹接口</span></td>
+</tr>
+<tr>
+<td data-label="术语"><span class="cell-value">Anti-Reversal Latch</span></td>
+<td data-label="含义"><span class="cell-value">限制齿轮反向转动的止逆片</span></td>
+</tr>
+<tr>
+<td data-label="术语"><span class="cell-value">Cut-off Lever</span></td>
+<td data-label="含义"><span class="cell-value">传统半自动断电机构中的断电杆</span></td>
+</tr>
+<tr>
+<td data-label="术语"><span class="cell-value">MOSFET</span></td>
+<td data-label="含义"><span class="cell-value">电子功率开关器件</span></td>
+</tr>
+<tr>
+<td data-label="术语"><span class="cell-value">ETU</span></td>
+<td data-label="含义"><span class="cell-value">电子扳机/控制单元，功能随设计不同</span></td>
+</tr>
+<tr>
+<td data-label="术语"><span class="cell-value">Bushing / Bearing</span></td>
+<td data-label="含义"><span class="cell-value">不同形式的轴支承：轴套或轴承</span></td>
+</tr>
+</tbody></table></div>
+<h2 id="section-7">常见问题</h2>
+<p><strong>V3 是更高级的 V2 吗？</strong> 它代表另一种架构，不是通用升级等级。</p>
+<p><strong>零件名称相同，尺寸也相同吗？</strong> 不一定。功能、架构与确切接口规格需要区分。</p>
+<p><strong>深入研究可以从哪里开始？</strong> 先沿传动、压气或供弹中的一条路径观察，再识别它与其他系统共享的接口。每条路径都有对应专题。</p>
+<section class="reference-list"><h2 id="references">资料档案</h2><ol><li id="ref-marui-ak-manual"><a href="https://www.tokyo-marui.co.jp/support/manuals/electric/28/">Tokyo Marui — official AK47 manual page</a></li><li id="ref-polarstar-fit"><a href="https://polarstarairsoft.com/pages/helpcenter">PolarStar — compatibility and nozzle guidance</a></li><li id="ref-marui-famas-manual"><a href="https://www.tokyo-marui.co.jp/support/manuals/electric/17/">Tokyo Marui — official FA-MAS 5.56-F1 manual page</a></li><li id="ref-gate-cycle"><a href="https://download.gatee.eu/images/gate/instrukcje/GCS_Manual_20161124.pdf">GATE — Control Station manual, v2.12</a></li></ol></section></article></div>
+  <section class="related"><p class="eyebrow">继续阅读</p><h2>沿着兴趣，继续深入</h2><div class="story-grid"><a class="story-card" data-category="gearbox" data-search="电机与齿轮：转速之外还有什么？ 传动系统需要同时理解速度、扭矩和负载 Motors, Gears &amp; Mechanical Load 深入波箱结构" href="../zh/motors-and-gears.html"><span class="section-label">深入波箱结构</span><h3>电机与齿轮：转速之外还有什么？</h3><p>传动系统需要同时理解速度、扭矩和负载</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="气缸与气密系统：空气怎样完成做功？ 沿着气路，理解每一个静态与动态接口 The Compression &amp; Air-Seal System 深入波箱结构" href="../zh/compression-and-air-seals.html"><span class="section-label">深入波箱结构</span><h3>气缸与气密系统：空气怎样完成做功？</h3><p>沿着气路，理解每一个静态与动态接口</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="engineering" data-search="V2、V3 零件真的可以通用吗？ 兼容性要看接口与证据 Will These Gearbox Parts Fit? 材料与工程" href="../zh/v2-v3-parts-compatibility.html"><span class="section-label">材料与工程</span><h3>V2、V3 零件真的可以通用吗？</h3><p>兼容性要看接口与证据</p><span class="read-link">探索专题 <span aria-hidden="true">↗</span></span></a></div></section></main><footer><div><strong>ZEBRA BROS</strong><p>Zebra Bros Airsoft 图文知识专栏</p></div><p>知识专栏</p><p>© 2026 Zebra Bros<br><a href="../credits.zh.html">图片与资料署名</a></p></footer><script src="../assets/site.js?v=61a37d2371" defer></script></body></html>

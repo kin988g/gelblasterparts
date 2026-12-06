@@ -1,0 +1,71 @@
+<!doctype html><html lang="fr-FR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Retenue mécanique, commutation électrique et détection du cycle"><title>Qu’est-ce qui commande la gearbox ? · Zebra Bros</title><link rel="alternate" hreflang="en" href="../en/gearbox-control-systems.html"><link rel="alternate" hreflang="zh-CN" href="../zh/gearbox-control-systems.html"><link rel="alternate" hreflang="es-ES" href="../es/gearbox-control-systems.html"><link rel="alternate" hreflang="pt-PT" href="../pt/gearbox-control-systems.html"><link rel="alternate" hreflang="de-DE" href="../de/gearbox-control-systems.html"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css?v=da24c3f917"></head><body><a class="skip" href="#main">Aller au contenu</a><div class="private">Traduction en cours de révision éditoriale <span>ZEBRA BROS / FIELD GUIDE</span></div><header class="masthead"><a href="../index.fr.html" aria-label="Zebra Bros · Guide de l’airsoft"><img src="../assets/zebra-bros-logo-v4.png" alt="Zebra Bros" width="192" height="64"></a><nav aria-label="Navigation principale"><a class="guide-nav" href="../index.fr.html#library">Guide de l’airsoft</a><a href="../index.fr.html#about">À propos</a><details class="language-picker"><summary aria-label="Langue · Français">Français</summary><ul><li><a href="../en/gearbox-control-systems.html" lang="en" hreflang="en">English</a></li><li><a href="../zh/gearbox-control-systems.html" lang="zh-CN" hreflang="zh-CN">中文</a></li><li><a href="../es/gearbox-control-systems.html" lang="es-ES" hreflang="es-ES">Español</a></li><li><a href="../pt/gearbox-control-systems.html" lang="pt-PT" hreflang="pt-PT">Português</a></li><li><a href="../fr/gearbox-control-systems.html" lang="fr-FR" hreflang="fr-FR" aria-current="page">Français</a></li><li><a href="../de/gearbox-control-systems.html" lang="de-DE" hreflang="de-DE">Deutsch</a></li></ul></details></nav></header><main id="main"><div class="article-heading"><a class="back-link" href="../index.fr.html#library">← Tous les articles</a><p class="eyebrow">Dans la gearbox / ZEBRA BROS</p><h1>Qu’est-ce qui commande la gearbox ?</h1><p class="article-dek">Retenue mécanique, commutation électrique et détection du cycle</p><div class="article-rule"><span>Guide de l’airsoft</span><span>Schémas · Systèmes · Détails</span></div></div>
+  <div class="article-layout"><aside class="contents"><p>Dans cet article</p><nav aria-label="Sommaire de l’article"><a href="#section-1">Chaque composant commande une fonction</a><a href="#section-2">Retenue mécanique et commutation</a><a href="#section-3">La coupure semi-automatique classique</a><a href="#section-4">Le rôle du cliquet anti-retour</a><a href="#section-5">Ce que l’électronique apporte</a><a href="#section-6">Comment lire un système de commande</a><a href="#section-7">Questions fréquentes</a><a href="#references">Sources</a></nav></aside><article class="prose"><h2 id="section-1">Chaque composant commande une fonction</h2>
+<p>La détente et le sélecteur indiquent l’action demandée. La commutation électrique établit ou coupe l’alimentation du moteur. Un cliquet mécanique limite la rotation inverse. Un contrôleur doté d’une détection de cycle peut suivre le mouvement et gérer sa fin.</p>
+<p>Ce sont des emplois distincts. Un levier de coupure, un verrou anti-renversement, une couture, un MOSFET et une unité de déclenchement électronique ne sont pas des noms alternatifs pour un composant.</p>
+<figure class="diagram-figure"><a class="diagram-link" href="../assets/diagrams/controls.fr.svg" aria-label="Voir le schéma en taille réelle"><picture><source media="(max-width:680px)" srcset="../assets/diagrams/controls.fr.mobile.svg"><img src="../assets/diagrams/controls.fr.svg" alt="Fonctions de contrôle séparées"></picture></a><figcaption>Référence fonction de commande, illustration originale Zebra Bros. Les panels décrivent des emplois différents plutôt qu&#39;une séquence de six opérations. <a class="figure-open" href="../assets/diagrams/controls.fr.svg">Voir le schéma en taille réelle ↗</a></figcaption></figure>
+<h2 id="section-2">Retenue mécanique et commutation</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>Fonction habituelle</th>
+<th>Distinction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="Nom"><span class="cell-value">Détente et sélecteur</span></td>
+<td data-label="Fonction habituelle"><span class="cell-value">Entrée et sélection du mode</span></td>
+<td data-label="Distinction"><span class="cell-value">L’entrée indique l’action demandée</span></td>
+</tr>
+<tr>
+<td data-label="Nom"><span class="cell-value">Contacts ou interrupteur d’entrée</span></td>
+<td data-label="Fonction habituelle"><span class="cell-value">Commutent ou détectent selon la conception</span></td>
+<td data-label="Distinction"><span class="cell-value">Un interrupteur de signal peut fonctionner à faible courant</span></td>
+</tr>
+<tr>
+<td data-label="Nom"><span class="cell-value">Levier de coupure</span></td>
+<td data-label="Fonction habituelle"><span class="cell-value">Participe à la coupure semi-automatique classique</span></td>
+<td data-label="Distinction"><span class="cell-value">Intervient dans l’interruption du cycle</span></td>
+</tr>
+<tr>
+<td data-label="Nom"><span class="cell-value">Cliquet anti-retour</span></td>
+<td data-label="Fonction habituelle"><span class="cell-value">Limite la rotation inverse</span></td>
+<td data-label="Distinction"><span class="cell-value">Assure une retenue mécanique</span></td>
+</tr>
+<tr>
+<td data-label="Nom"><span class="cell-value">Gâchette de retenue</span></td>
+<td data-label="Fonction habituelle"><span class="cell-value">Retient ou libère un mécanisme sous charge</span></td>
+<td data-label="Distinction"><span class="cell-value">Le terme s’applique aux architectures dotées de cette fonction</span></td>
+</tr>
+<tr>
+<td data-label="Nom"><span class="cell-value">MOSFET</span></td>
+<td data-label="Fonction habituelle"><span class="cell-value">Commutateur électronique de puissance</span></td>
+<td data-label="Distinction"><span class="cell-value">La détection du cycle demande des fonctions supplémentaires</span></td>
+</tr>
+<tr>
+<td data-label="Nom"><span class="cell-value">ETU</span></td>
+<td data-label="Fonction habituelle"><span class="cell-value">Unité électronique de détente et de commande</span></td>
+<td data-label="Distinction"><span class="cell-value">Ses fonctions dépendent des capteurs, du matériel et du micrologiciel</span></td>
+</tr>
+</tbody></table></div>
+<p>Les diagrammes de modèles montrent quelles pièces mécaniques sont réellement présentes. Les termes doivent suivre leurs fonctions et le nom du fabricant, plutôt que d&#39;une traduction lâche de la pièce de contrôle. <a class="source-cite" href="#ref-marui-ak-manual" aria-label="Tokyo Marui — official AK47 manual page">[1]</a></p>
+<h2 id="section-3">La coupure semi-automatique classique</h2>
+<p>Dans un arrangement conventionnel basé sur le contact, le mouvement de déclenchement permet la puissance du moteur. Un mécanisme associé à l&#39;engrenage du secteur et au levier de coupure interrompt l&#39;engagement pertinent au cours du cycle. Déclencheur réinitialise prépare l&#39;arrangement pour une autre demande.</p>
+<p>L&#39;interruption est un événement électrique et mécanique, pas une promesse que toutes les pièces mobiles perdent instantanément leur élan. L&#39;inertie du rapport, le comportement du moteur et l&#39;assemblage chargé influencent l&#39;état final. Cette distinction permet d&#39;expliquer pourquoi l&#39;achèvement du cycle ne peut être décrit uniquement par un circuit électrique.</p>
+
+<h2 id="section-4">Le rôle du cliquet anti-retour</h2>
+<p>Le verrou anti-renversement déclenche un cliquet. Il retient le train de vitesse lorsque le mécanisme chargé tend à le faire reculer.</p>
+<p>Il s&#39;agit d&#39;une fonction de rétention mécanique. Il ne remplace pas la logique de déclenchement, de sélection, de coupure ou de cycle électronique. Sa géométrie et son emplacement d&#39;accouplement appartiennent toujours à la conception exacte de la gearbox.</p>
+<h2 id="section-5">Ce que l’électronique apporte</h2>
+<p>Un dispositif de commutation MOSFET de base peut séparer un signal de commande à faible courant de la trajectoire motrice. Une unité électronique plus complète peut également interpréter des capteurs et gérer un cycle. La détection de la position de l&#39;engin, la détection de déclenchement et la détection de sélecteurs sont des entrées distinctes lorsque le produit les fournit.</p>
+<p>La documentation de GATE offre un exemple de fabricant de détection de cycle basé sur les rapports. Il démontre le principe. Les fonctions supportées et la compatibilité motrice doivent être lues dans la documentation pour le matériel et le firmware réels. <a class="source-cite" href="#ref-gate-cycle" aria-label="GATE — Control Station manual, v2.12">[2]</a></p>
+<p>Une ETU peut donc contenir des MOSFET, mais MOSFETLe terme &quot;détecteur&quot; ne signifie pas &quot;détecteur complet&quot; ETUDe même, les caractéristiques programmables ne prouvent pas la compatibilité avec chaque type d&#39;hôte ou de moteur.</p>
+<figure class="photo-figure" id="photo-etu-leviathan-v2" style="--photo-ratio:2577/2106"><a class="photo-link" href="../assets/photos/etu-leviathan-v2.jpg" aria-label="Voir l’image en taille réelle"><img width="2577" height="2106" decoding="async" src="../assets/photos/etu-leviathan-v2.jpg" alt="A JeffTron Leviathan Unité électronique V2"></a><figcaption><span class="photo-caption-copy">Une unité électronique JeffTron Leviathan V2. Une carte de commande complète est plus que le seul dispositif de commutation appelé un MOSFET.</span><span class="photo-caption-meta">Photo : Jefftron.cz, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Leviathan-v2_top.jpg">Source</a> <a class="figure-open" href="../assets/photos/etu-leviathan-v2.jpg">Voir l’image en taille réelle ↗</a></span></figcaption></figure>
+<h2 id="section-6">Comment lire un système de commande</h2>
+<p>Identifier les étapes d&#39;entrée, de détection, de décision et de puissance. Ensuite, identifiez les interfaces mécaniques qui restent. Cela rend comparable un système de contact simple et un système électronique moderne sans supposer que leurs pièces internes sont interchangeables.</p>
+<h2 id="section-7">Questions fréquentes</h2>
+<p><strong>Le levier de coupure est-il une couture ?</strong> Ces termes décrivent différentes fonctions et ne devraient pas être utilisés de façon interchangeable.</p>
+<p><strong>Est-ce qu&#39;une commande anti-verrouillage semi-auto ?</strong> Son travail direct est la retenue inverse. L&#39;interruption semi-automatique appartient à une autre partie de l&#39;arrangement de contrôle.</p>
+<p><strong>Un contrôleur supprime-t-il le besoin de compatibilité mécanique?</strong> C&#39;est pas vrai. La géométrie de déclenchement, l&#39;interface de sélection, la position de détection, l&#39;espace de câblage et le comportement moteur pris en charge restent pertinents.</p>
+<section class="reference-list"><h2 id="references">Sources</h2><ol><li id="ref-marui-ak-manual"><a href="https://www.tokyo-marui.co.jp/support/manuals/electric/28/">Tokyo Marui — official AK47 manual page</a></li><li id="ref-gate-cycle"><a href="https://download.gatee.eu/images/gate/instrukcje/GCS_Manual_20161124.pdf">GATE — Control Station manual, v2.12</a></li></ol></section></article></div>
+  <section class="related"><p class="eyebrow">Poursuivre la lecture</p><h2>D’autres sujets à découvrir</h2><div class="story-grid"><a class="story-card" data-category="systems" data-search="Comment se déroule un cycle d’AEG ? Du moteur et des engrenages au ressort et à l’air comprimé How Does an AEG Work? Comment ça marche" href="../fr/how-an-aeg-works.html"><span class="section-label">Comment ça marche</span><h3>Comment se déroule un cycle d’AEG ?</h3><p>Du moteur et des engrenages au ressort et à l’air comprimé</p><span class="read-link">Lire l’article <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="Moteur, engrenages et charge mécanique Les liens entre vitesse, couple et charge Motors, Gears &amp; Mechanical Load Dans la gearbox" href="../fr/motors-and-gears.html"><span class="section-label">Dans la gearbox</span><h3>Moteur, engrenages et charge mécanique</h3><p>Les liens entre vitesse, couple et charge</p><span class="read-link">Lire l’article <span aria-hidden="true">↗</span></span></a><a class="story-card" data-category="gearbox" data-search="Nozzle, tappet plate et synchronisation de l’alimentation La bille doit être en place avant l’impulsion d’air Nozzle, Tappet &amp; Feeding Timing Dans la gearbox" href="../fr/nozzle-tappet-feeding.html"><span class="section-label">Dans la gearbox</span><h3>Nozzle, tappet plate et synchronisation de l’alimentation</h3><p>La bille doit être en place avant l’impulsion d’air</p><span class="read-link">Lire l’article <span aria-hidden="true">↗</span></span></a></div></section></main><footer><div><strong>ZEBRA BROS</strong><p>Guide illustré des systèmes et de la mécanique de l’airsoft.</p></div><p>Guide de l’airsoft</p><p>© 2026 Zebra Bros<br><a href="../credits.fr.html">Images et crédits</a></p></footer><script src="../assets/site.js?v=61a37d2371" defer></script></body></html>
