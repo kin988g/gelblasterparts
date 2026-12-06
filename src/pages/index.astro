@@ -46,7 +46,14 @@ const stories = [
         </a>
         <nav class="header-nav" aria-label="Main navigation">
           <a href="/guides/">Field Guide</a>
-          <a href="/guides/index.zh" lang="zh-CN" hreflang="zh-CN">中文</a>
+          <details class="language-picker">
+            <summary>Language</summary>
+            <ul>
+              {languages.map(({ label, code, href }) => (
+                <li><a href={href} lang={code} hreflang={code}>{label}</a></li>
+              ))}
+            </ul>
+          </details>
         </nav>
       </div>
     </header>
@@ -69,15 +76,6 @@ const stories = [
           </figcaption>
         </figure>
       </section>
-
-      <nav class="frame reading-languages" aria-labelledby="reading-language-title">
-        <h2 id="reading-language-title">Read in your language</h2>
-        <ul>
-          {languages.map(({ label, code, href }) => (
-            <li><a href={href} lang={code} hreflang={code}>{label}</a></li>
-          ))}
-        </ul>
-      </nav>
 
       <section class="frame stories" aria-labelledby="stories-title">
         <div class="stories-heading">
@@ -127,7 +125,8 @@ const stories = [
   :global(::selection) { background: #d9e3c6; color: #1e3022; }
 
   a { color: inherit; text-underline-offset: .24em; }
-  a:focus-visible { outline: 3px solid #8a552e; outline-offset: 4px; }
+  a:focus-visible,
+  summary:focus-visible { outline: 3px solid #8a552e; outline-offset: 4px; }
   .hero-copy a:focus-visible { outline-color: #e9cea9; }
 
   .frame {
@@ -175,7 +174,7 @@ const stories = [
   }
 
   .header-nav a,
-  .reading-languages a {
+  .language-picker summary {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
@@ -183,6 +182,50 @@ const stories = [
 
   .header-nav a { text-decoration: none; }
   .header-nav a:hover { text-decoration: underline; }
+
+  .language-picker { position: relative; }
+
+  .language-picker summary {
+    gap: .5rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .language-picker summary::-webkit-details-marker { display: none; }
+
+  .language-picker summary::after {
+    width: .42rem;
+    height: .42rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    content: "";
+    transform: translateY(-.12rem) rotate(45deg);
+  }
+
+  .language-picker[open] summary::after {
+    transform: translateY(.12rem) rotate(225deg);
+  }
+
+  .language-picker ul {
+    position: absolute;
+    z-index: 1;
+    inset: calc(100% + .25rem) 0 auto auto;
+    min-width: 9.5rem;
+    margin: 0;
+    padding: .25rem;
+    border: 1px solid var(--rule);
+    background: #fff;
+    list-style: none;
+  }
+
+  .language-picker a {
+    display: flex;
+    padding: 0 .65rem;
+    font-weight: 400;
+  }
+
+  .language-picker a:hover,
+  .language-picker a:focus-visible { background: var(--paper); }
 
   .hero {
     display: grid;
@@ -286,34 +329,11 @@ const stories = [
     font-size: .76rem;
   }
 
-  .reading-languages {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: .15rem clamp(1rem, 4vw, 3rem);
-    padding-block: .75rem;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .reading-languages h2 {
-    margin: 0;
-    font-size: .9rem;
-  }
-
-  .reading-languages ul,
   .story-list {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-
-  .reading-languages ul {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: clamp(.85rem, 2.4vw, 1.65rem);
-  }
-
-  .reading-languages a { font-size: .92rem; }
 
   .stories {
     display: grid;
@@ -365,8 +385,6 @@ const stories = [
     .hero-copy p { margin: 1rem 0 1.25rem; }
     .hero-photo { grid-template-rows: auto auto; }
     .hero-photo img { aspect-ratio: 4 / 3; }
-    .reading-languages { padding-block: .9rem .4rem; }
-    .reading-languages h2 { flex-basis: 100%; }
   }
 
   @media (forced-colors: active) {
