@@ -14,12 +14,14 @@
     "verify": "node scripts/verify-release.mjs",
     "domain:inventory": "node scripts/domain-inventory.mjs",
     "domain:dns": "node scripts/domain-dns.mjs",
-    "site:onboard": "node scripts/site-onboarding.mjs"
+    "site:onboard": "node scripts/site-onboarding.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "astro": "7.4.14"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "wrangler": "4.171.0"
   }
 }
