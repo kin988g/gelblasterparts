@@ -1,43 +1,375 @@
+---
+const languages = [
+  { label: "English", code: "en", href: "/guides/" },
+  { label: "简体中文", code: "zh-CN", href: "/guides/index.zh" },
+  { label: "Español", code: "es", href: "/guides/index.es" },
+  { label: "Português", code: "pt", href: "/guides/index.pt" },
+  { label: "Français", code: "fr", href: "/guides/index.fr" },
+  { label: "Deutsch", code: "de", href: "/guides/index.de" },
+];
+
+const stories = [
+  {
+    title: "Airsoft BBs, Gel Rounds & Foam Darts",
+    href: "/guides/en/airsoft-gel-blaster-nerf",
+    description: "Learn what distinguishes the three kinds of projectiles.",
+  },
+  {
+    title: "What Is Airsoft?",
+    href: "/guides/en/what-is-airsoft",
+    description: "An introduction to the sport and the equipment you’ll encounter.",
+  },
+  {
+    title: "A Map of Airsoft Equipment",
+    href: "/guides/en/types-of-airsoft-equipment",
+    description: "Get familiar with the names and categories used in the guide.",
+  },
+];
+---
+
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Gel Blaster Parts</title>
+    <meta name="description" content="Read illustrated guides to gel blasters, airsoft, and foam darts from Zebra Bros." />
+    <link rel="canonical" href="https://gelblasterparts.com/" />
+    <link rel="icon" href="/guides/assets/favicon.svg" type="image/svg+xml" />
+    <title>Gel Blaster Parts · Zebra Bros Field Guide</title>
   </head>
   <body>
-    <main>
-      <h1>Gel Blaster Parts</h1>
-      <p>浏览 Zebra Bros Field Guide，涵盖 Airsoft、Gel Blaster 和泡沫飞镖，提供六种语言。</p>
-      <p><a href="/guides/">Guides · 知识库</a></p>
-      <a href="/version.json">查看部署版本</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="frame header-inner">
+        <a href="/" aria-label="Zebra Bros home">
+          <img class="wordmark" src="/guides/assets/zebra-bros-logo-v4.png" alt="Zebra Bros" width="192" height="64" />
+        </a>
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="/guides/">Field Guide</a>
+          <a href="/guides/index.zh" lang="zh-CN" hreflang="zh-CN">中文</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="frame hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Zebra Bros<br />Field Guide</h1>
+          <p>Illustrated guides to gel blasters, airsoft, and foam darts. Explore the terms, equipment, and parts behind each system.</p>
+          <a class="primary-link" href="/guides/">
+            Explore the guide
+            <span class="arrow" aria-hidden="true"></span>
+          </a>
+        </div>
+        <figure class="hero-photo">
+          <img src="/guides/assets/photos/airsoft-bbs.jpg" alt="White, cream, and black airsoft BBs arranged on paper" width="2282" height="2311" fetchpriority="high" />
+          <figcaption>
+            Airsoft BBs · <a href="/guides/credits">David Lauritz</a>
+            · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <nav class="frame reading-languages" aria-labelledby="reading-language-title">
+        <h2 id="reading-language-title">Read in your language</h2>
+        <ul>
+          {languages.map(({ label, code, href }) => (
+            <li><a href={href} lang={code} hreflang={code}>{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <section class="frame stories" aria-labelledby="stories-title">
+        <div class="stories-heading">
+          <h2 id="stories-title">Start reading</h2>
+          <a href="/guides/#library">Browse all articles</a>
+        </div>
+        <ul class="story-list">
+          {stories.map(({ title, href, description }) => (
+            <li>
+              <a href={href}>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+                <span class="arrow" aria-hidden="true"></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="frame footer-inner">
+        <span>© 2026 Zebra Bros</span>
+        <a href="/guides/credits">Images &amp; credits</a>
+      </div>
+    </footer>
   </body>
 </html>
 
 <style>
+  :global(*) { box-sizing: border-box; }
+
   :global(body) {
+    --paper: #f4f1e9;
+    --ink: #202a22;
+    --forest: #25372a;
+    --rule: #cfcfc1;
+    --muted: #536157;
     margin: 0;
-    background: #f4f5f0;
-    color: #17241c;
-    font: 1rem/1.6 system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.55 Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
   }
 
-  main {
-    max-width: 38rem;
+  :global(::selection) { background: #d9e3c6; color: #1e3022; }
+
+  a { color: inherit; text-underline-offset: .24em; }
+  a:focus-visible { outline: 3px solid #8a552e; outline-offset: 4px; }
+  .hero-copy a:focus-visible { outline-color: #e9cea9; }
+
+  .frame {
+    width: min(100% - clamp(2rem, 8vw, 8rem), 77rem);
     margin-inline: auto;
-    padding: clamp(3rem, 14vh, 9rem) 1.5rem 3rem;
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 2;
+    inset: 1rem auto auto 1rem;
+    padding: .75rem 1rem;
+    transform: translateY(-200%);
+    background: var(--paper);
+  }
+
+  .skip-link:focus { transform: none; }
+
+  .site-header {
+    border-bottom: 1px solid var(--rule);
+    background: #fff;
+  }
+
+  .header-inner,
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.5rem;
+  }
+
+  .wordmark {
+    display: block;
+    width: clamp(7rem, 17vw, 10rem);
+    height: auto;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(.75rem, 3vw, 2rem);
+    font-size: .9rem;
+    font-weight: 700;
+  }
+
+  .header-nav a,
+  .reading-languages a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .header-nav a { text-decoration: none; }
+  .header-nav a:hover { text-decoration: underline; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+    margin-block-start: clamp(1rem, 4vw, 3.5rem);
+    background: var(--forest);
+    color: #fbf7ec;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(1.5rem, 5vw, 4.75rem);
+  }
+
+  h1, .stories h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: -.035em;
   }
 
   h1 {
     margin: 0;
-    font-size: clamp(2.5rem, 10vw, 5rem);
-    line-height: 1.1;
-    letter-spacing: -0.06em;
+    font-size: clamp(2.75rem, 6vw, 5.65rem);
+    line-height: .97;
   }
 
-  a {
-    color: #24593f;
-    text-underline-offset: 0.24em;
+  .hero-copy p {
+    max-width: 29rem;
+    margin: 1.5rem 0 1.75rem;
+    color: #e5e8d8;
+    font-size: clamp(.97rem, 1.35vw, 1.12rem);
+  }
+
+  .primary-link {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.3rem;
+    padding: .65rem 1.05rem;
+    background: #dce6cc;
+    color: #1b2f22;
+    font-size: .96rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .primary-link:hover { background: #edf1df; }
+
+  .arrow {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 1rem;
+    height: .8rem;
+  }
+
+  .arrow::before, .arrow::after {
+    position: absolute;
+    display: block;
+    content: "";
+  }
+
+  .arrow::before {
+    inset: 50% 1px auto 0;
+    border-top: 1.5px solid currentColor;
+  }
+
+  .arrow::after {
+    top: calc(50% - 3px);
+    right: 1px;
+    width: 6px;
+    height: 6px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .hero-photo {
+    display: grid;
+    grid-template-rows: minmax(18rem, 1fr) auto;
+    min-width: 0;
+    margin: 0;
+    background: #e2d9c5;
+    color: #313529;
+  }
+
+  .hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 54%;
+  }
+
+  .hero-photo figcaption {
+    padding: .55rem .85rem;
+    font-size: .76rem;
+  }
+
+  .reading-languages {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .15rem clamp(1rem, 4vw, 3rem);
+    padding-block: .75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .reading-languages h2 {
+    margin: 0;
+    font-size: .9rem;
+  }
+
+  .reading-languages ul,
+  .story-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .reading-languages ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: clamp(.85rem, 2.4vw, 1.65rem);
+  }
+
+  .reading-languages a { font-size: .92rem; }
+
+  .stories {
+    display: grid;
+    grid-template-columns: minmax(13rem, .75fr) minmax(0, 1.25fr);
+    gap: clamp(1.25rem, 5vw, 4.5rem);
+    padding-block: clamp(2.25rem, 7vw, 5rem);
+  }
+
+  .stories h2 {
+    margin: 0 0 .7rem;
+    font-size: clamp(2.4rem, 4.3vw, 4rem);
+    line-height: 1.02;
+  }
+
+  .stories-heading a { color: var(--muted); }
+  .story-list { border-top: 1px solid var(--rule); }
+
+  .story-list li { border-bottom: 1px solid var(--rule); }
+
+  .story-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: .9rem;
+    text-decoration: none;
+  }
+
+  .story-list a:hover h3 { text-decoration: underline; }
+
+  .story-list h3 {
+    margin: 0;
+    font-size: clamp(1.03rem, 1.7vw, 1.23rem);
+  }
+
+  .story-list p {
+    margin: .25rem 0 0;
+    color: var(--muted);
+    font-size: .94rem;
+  }
+
+  .site-footer { border-top: 1px solid var(--rule); }
+  .footer-inner { min-height: 4rem; color: var(--muted); font-size: .85rem; }
+
+  @media (max-width: 690px) {
+    .header-inner { min-height: 3.65rem; }
+    .hero, .stories { grid-template-columns: minmax(0, 1fr); }
+    .hero-copy { padding: 1.75rem 1.4rem 1.9rem; }
+    .hero-copy p { margin: 1rem 0 1.25rem; }
+    .hero-photo { grid-template-rows: auto auto; }
+    .hero-photo img { aspect-ratio: 4 / 3; }
+    .reading-languages { padding-block: .9rem .4rem; }
+    .reading-languages h2 { flex-basis: 100%; }
+  }
+
+  @media (forced-colors: active) {
+    .primary-link { border: 1px solid ButtonText; }
   }
 </style>
