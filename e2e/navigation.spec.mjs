@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
 
+test.beforeEach(async ({ context }) => {
+  // Keep synthetic browser visits out of the site's Google tag.
+  await context.route('https://www.googletagmanager.com/**', (route) =>
+    route.fulfill({ contentType: 'application/javascript', body: '' }));
+});
+
 test('opens the Field Guide from the homepage', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Explore the guide' }).click();
