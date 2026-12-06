@@ -1,4 +1,12 @@
 ---
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Zebra Bros Field Guide",
+  alternateName: "Gel Blaster Parts",
+  url: Astro.site.href,
+};
+
 const languages = [
   { label: "English", code: "en", href: "/guides/" },
   { label: "简体中文", code: "zh-CN", href: "/guides/index.zh" },
@@ -32,10 +40,10 @@ const stories = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Read illustrated guides to gel blasters, airsoft, and foam darts from Zebra Bros." />
-    <link rel="canonical" href="https://gelblasterparts.com/" />
+    <meta name="description" content="Zebra Bros explains gel blasters, airsoft, and foam darts with illustrated equipment guides and comparisons in six languages." />
     <link rel="icon" href="/guides/assets/favicon.svg" type="image/svg+xml" />
-    <title>Gel Blaster Parts · Zebra Bros Field Guide</title>
+    <title>Gel Blaster &amp; Airsoft Guides | Zebra Bros Field Guide</title>
+    <script type="application/ld+json" set:html={JSON.stringify(website)} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

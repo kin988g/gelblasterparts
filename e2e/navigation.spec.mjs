@@ -40,4 +40,7 @@ test('uses one language picker to open the Chinese guide', async ({ page, isMobi
 
   await expect(page).toHaveURL('/guides/index.zh');
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', 'https://gelblasterparts.com/guides/index.zh');
+  await expect(page.locator('head link[hreflang]')).toHaveCount(7);
+  await expect(page.locator('head link[hreflang="en"]')).toHaveAttribute('href', 'https://gelblasterparts.com/guides/');
 });
